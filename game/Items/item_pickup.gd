@@ -23,6 +23,7 @@ func attempt_pickup(body : Node2D):
 	
 	if body is CharacterBody2D:
 		ItemsObtained.add_item(item_type)
+		queue_free()
 	else:
 		pass
 	pass

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://yerynjaywg10" path="res://game/Character/character.gd" id="1_xx2iq"]
 [ext_resource type="Texture2D" uid="uid://by30e22teqmfy" path="res://assets/art/gameJamJim (Character Sprite).png" id="2_ctwmx"]
 [ext_resource type="PackedScene" uid="uid://ghltksfprgr" path="res://game/GameTimer/game_timer.tscn" id="3_ctwmx"]
+[ext_resource type="PackedScene" uid="uid://crnc2cn4nldlk" path="res://game/Ui/lose_screen.tscn" id="4_44luq"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nwdj6"]
 radius = 12.0
@@ -24,6 +25,13 @@ shape = SubResource("CapsuleShape2D_nwdj6")
 [node name="GameTimer" parent="Camera" unique_id=1399136804 instance=ExtResource("3_ctwmx")]
 offset_top = -314.0
 offset_bottom = -314.0
+
+[node name="LoseScreen" parent="Camera" unique_id=876193449 instance=ExtResource("4_44luq")]
+visible = false
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
 
 [node name="CoyoteTime" type="Timer" parent="." unique_id=1916957038]
 wait_time = 0.185

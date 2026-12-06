@@ -18,8 +18,6 @@ func get_character_gravity() -> Vector2:
 	else:
 		return get_gravity() * 1.5
 
-
-
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_character_gravity() * delta

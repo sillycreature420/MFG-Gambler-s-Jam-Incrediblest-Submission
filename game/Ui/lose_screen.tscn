@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://crnc2cn4nldlk"]
+
+[ext_resource type="Script" uid="uid://df6gew70n6y81" path="res://game/Ui/lose_screen.gd" id="1_27ky0"]
+
+[node name="LoseScreen" type="Control" unique_id=876193449]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_27ky0")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1047768018]
+z_index = -6
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.76862746, 0.03529412, 0, 0.54509807)
+
+[node name="OutOfTimeText" type="Label" parent="." unique_id=964869650]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 30
+text = "Ran Out of Time!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RetryButton" type="Button" parent="." unique_id=1167370456]
+layout_mode = 0
+offset_left = 412.0
+offset_top = 263.0
+offset_right = 742.0
+offset_bottom = 323.0
+text = "Retry"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1767561277]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 340.0
+offset_right = 633.0
+offset_bottom = 377.0
+text = "Quit"
+
+[connection signal="button_down" from="RetryButton" to="." method="retry_button_clicked"]
+[connection signal="button_down" from="QuitButton" to="." method="quit_button_clicked"]
