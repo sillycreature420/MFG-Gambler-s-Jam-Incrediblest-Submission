@@ -36,7 +36,7 @@ position = Vector2(1, -55)
 position = Vector2(157, -184)
 
 [node name="ItemPickup2" parent="." unique_id=308063776 instance=ExtResource("2_kwui5")]
-position = Vector2(732, -314)
+position = Vector2(220, -54)
 item_type = 1
 
 [node name="TileMapLayer2" parent="." unique_id=2074774784 instance=ExtResource("3_roj5k")]

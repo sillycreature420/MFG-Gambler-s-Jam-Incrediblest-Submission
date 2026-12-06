@@ -13,6 +13,32 @@ var item_pickup_sprite : Dictionary[AVAILABLE_ITEMS, CompressedTexture2D] = {
 
 var items_obtained : Array[AVAILABLE_ITEMS]
 
+#region Sprint Boot values
+
+var sprint_boot_speed : float = 300
+
+#endregion
+
+#region Spring Boot values
+
+var spring_boot_base_extra_jumps : int = 1
+var spring_boot_available_extra_jumps : int = 0
+
+func add_extra_jumps(new_jumps : int):
+	spring_boot_available_extra_jumps += new_jumps
+	pass
+
+func set_extra_jumps(new_jumps : int = spring_boot_base_extra_jumps):
+	spring_boot_available_extra_jumps = new_jumps
+	pass
+
+func remove_extra_jumps(delta_jumps : int = 1):
+	spring_boot_available_extra_jumps -= delta_jumps
+	pass
+
+#endregion
+
+
 func load_player_resource():
 	#eventually make a player resource that holds a list of keys 
 	pass

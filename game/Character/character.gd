@@ -21,7 +21,7 @@ class_name PlayerCharacter
 var acceleration
 
 const GRAVITY = 300
-const WALLJUMP_KICKBACK = 400
+const WALLJUMP_KICKBACK = 250
 
 func get_character_gravity() -> Vector2:
 	if velocity.y < 0:
@@ -29,7 +29,7 @@ func get_character_gravity() -> Vector2:
 	else:
 		return get_gravity() * 1.5
 
-func check_for_walljump() -> void:
+func check_for_walljump() -> bool:
 	var wall_direction = cast_rays()
 	if wall_direction != 0 or is_on_wall():
 		
@@ -38,13 +38,18 @@ func check_for_walljump() -> void:
 		elif wall_direction == 1:
 			velocity.x = -WALLJUMP_KICKBACK + -actual_speed
 		else:
-			return
+			return false
 		velocity.y = actual_jump_speed
 		walljump_timer.start()
+		return true
+	return false
 
 ##Cast rays both left and right to find a wall to wall jump on, this allows us to tweak the
 ##forgiveness of the wall jump
 func cast_rays() -> int:
+	
+	##BUG the raycast does not ask if the body it finds is a wall, this means an enemy could in theory
+	##be wall jumped off, could be fun but also could be unwanted
 	
 	walljump_left_cast.enabled = true
 	walljump_left_cast.force_raycast_update()
@@ -74,19 +79,25 @@ func _physics_process(delta: float) -> void:
 	##Check if sprinting, if yes increase actual speed
 	if Input.is_action_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS):
 		#replace magic number with sprint speed variable in item autoload
-		actual_speed = base_speed + 200.0
+		actual_speed = base_speed + ItemsObtained.sprint_boot_speed
 	else:
 		actual_speed = base_speed
 	
 	
 	if not is_on_floor():
 		velocity += get_character_gravity() * delta
+	else:
+		ItemsObtained.set_extra_jumps()
 	
-	if is_on_floor() or not coyote_time.is_stopped():
-		if Input.is_action_just_pressed("up"):
+	if Input.is_action_just_pressed("up"):
+		if is_on_floor() or not coyote_time.is_stopped():
 			velocity.y = actual_jump_speed
-	elif Input.is_action_just_pressed("up"):
-		check_for_walljump()
+		elif check_for_walljump():
+			pass
+		elif ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRING_BOOTS) and ItemsObtained.spring_boot_available_extra_jumps > 0:
+			velocity.y = actual_jump_speed
+			ItemsObtained.remove_extra_jumps()
+		
 	if velocity.y < 0:
 		if Input.is_action_just_released("up"):
 			velocity.y *= 0.5
