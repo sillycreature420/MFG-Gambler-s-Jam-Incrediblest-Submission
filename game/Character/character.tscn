@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bbtay0o5oe6l3"]
+
+[ext_resource type="Script" uid="uid://yerynjaywg10" path="res://game/Character/character.gd" id="1_xx2iq"]
+[ext_resource type="Texture2D" uid="uid://by30e22teqmfy" path="res://assets/art/gameJamJim (Character Sprite).png" id="2_ctwmx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nwdj6"]
+radius = 19.0
+height = 64.0
+
+[node name="Character" type="CharacterBody2D" unique_id=1458229139]
+script = ExtResource("1_xx2iq")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=801762266]
+position = Vector2(4.5, -1.5)
+scale = Vector2(0.058072753, 0.04639463)
+texture = ExtResource("2_ctwmx")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1490680875]
+shape = SubResource("CapsuleShape2D_nwdj6")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=2075420715]

@@ -1,3 +1,28 @@
 [gd_scene format=3 uid="uid://1qon376lgmjv"]
 
+[ext_resource type="PackedScene" uid="uid://bbtay0o5oe6l3" path="res://game/Character/character.tscn" id="1_80nbo"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nwdj6"]
+
+[sub_resource type="Gradient" id="Gradient_80nbo"]
+offsets = PackedFloat32Array(0, 0.2, 0.5, 0.7, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.17349398, 0.17349398, 0.17349398, 1, 0.28915662, 0.28915662, 0.28915662, 1, 0.71566266, 0.71566266, 0.71566266, 1, 1, 1, 1, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_80nbo"]
+gradient = SubResource("Gradient_80nbo")
+
 [node name="Game" type="Node2D" unique_id=1957412529]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1192133038]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Floor" unique_id=249146454]
+shape = SubResource("WorldBoundaryShape2D_nwdj6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1121922063]
+rotation = -1.5707964
+scale = Vector2(15, 15)
+texture = SubResource("GradientTexture2D_80nbo")
+
+[node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_80nbo")]
+position = Vector2(1, -55)
