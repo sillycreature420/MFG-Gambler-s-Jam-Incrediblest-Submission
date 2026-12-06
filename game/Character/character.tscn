@@ -36,3 +36,15 @@ offset_bottom = -324.0
 [node name="CoyoteTime" type="Timer" parent="." unique_id=1916957038]
 wait_time = 0.185
 one_shot = true
+
+[node name="WalljumpTimer" type="Timer" parent="." unique_id=1691922333]
+wait_time = 0.1
+one_shot = true
+
+[node name="WalljumpRightCast" type="RayCast2D" parent="." unique_id=1225048662]
+enabled = false
+target_position = Vector2(25, 0)
+
+[node name="WalljumpLeftCast" type="RayCast2D" parent="." unique_id=533545982]
+enabled = false
+target_position = Vector2(-25, 0)

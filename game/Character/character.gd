@@ -4,14 +4,24 @@ class_name PlayerCharacter
 @export var base_speed : float = 350.0 
 @export var base_jump_speed : float = -500
 
+@export var pre_speed_acceleration : float = 5
+@export var post_speed_acceleration : float = 2
+
 @onready var actual_speed : float = base_speed
 @onready var actual_jump_speed : float = base_jump_speed
 
 @onready var coyote_time : Timer = $CoyoteTime
+@onready var walljump_timer: Timer = $WalljumpTimer
+@onready var walljump_right_cast: RayCast2D = $WalljumpRightCast
+@onready var walljump_left_cast: RayCast2D = $WalljumpLeftCast
 
-const ACCELERATION = 5
+
+
+
+var acceleration
+
 const GRAVITY = 300
-const WALLJUMP_KICKBACK = 200
+const WALLJUMP_KICKBACK = 400
 
 func get_character_gravity() -> Vector2:
 	if velocity.y < 0:
@@ -20,17 +30,55 @@ func get_character_gravity() -> Vector2:
 		return get_gravity() * 1.5
 
 func check_for_walljump() -> void:
-	if is_on_wall():
+	var wall_direction = cast_rays()
+	if wall_direction != 0 or is_on_wall():
 		
-		if Input.is_action_pressed("left"):
+		if wall_direction == -1:
 			velocity.x = WALLJUMP_KICKBACK + actual_speed
-		elif Input.is_action_pressed("right"):
+		elif wall_direction == 1:
 			velocity.x = -WALLJUMP_KICKBACK + -actual_speed
 		else:
 			return
-		velocity.y = actual_jump_speed / 2
+		velocity.y = actual_jump_speed
+		walljump_timer.start()
+
+##Cast rays both left and right to find a wall to wall jump on, this allows us to tweak the
+##forgiveness of the wall jump
+func cast_rays() -> int:
+	
+	walljump_left_cast.enabled = true
+	walljump_left_cast.force_raycast_update()
+	
+	if walljump_left_cast.get_collider():
+		print("left wall")
+		##BUG if there are two walls close too close to each other and the player inbetween, the left
+		##wall takes priority, this should never come or nor be a problem, but is a thing
+		return -1
+	
+	walljump_left_cast.enabled = false
+	
+	walljump_right_cast.enabled = true
+	walljump_right_cast.force_raycast_update()
+	
+	if walljump_right_cast.get_collider():
+		print("right wall")
+		return 1
+	
+	print("no wall")
+	return 0
+	
+	
 
 func _physics_process(delta: float) -> void:
+	
+	##Check if sprinting, if yes increase actual speed
+	if Input.is_action_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS):
+		#replace magic number with sprint speed variable in item autoload
+		actual_speed = base_speed + 200.0
+	else:
+		actual_speed = base_speed
+	
+	
 	if not is_on_floor():
 		velocity += get_character_gravity() * delta
 	
@@ -44,10 +92,22 @@ func _physics_process(delta: float) -> void:
 			velocity.y *= 0.5
 	
 	var direction := Input.get_axis("left", "right")
+	
+	
 	if direction:
-		velocity.x = move_toward(velocity.x, direction * actual_speed, actual_speed * ACCELERATION * delta)
+		
+		## If you the speed you are currently at is higher than the actual speed *and* you are holding in the
+		## direction of the speed, then make deacceleration and acceleration 0, so you can retain your speed
+		if abs(velocity.x) >= actual_speed and sign(velocity.x) == direction or !walljump_timer.is_stopped():
+			acceleration = 0
+		else:
+			## otherwise if you are below the speed or holding the other way, accelerate/deaccelerate quickly 
+			acceleration = pre_speed_acceleration
+	
+		velocity.x = move_toward(velocity.x, direction * actual_speed, actual_speed * acceleration * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, actual_speed * ACCELERATION * 2 * delta)
+		##if no direction, come to a stop quickly
+		velocity.x = move_toward(velocity.x, 0, actual_speed * pre_speed_acceleration * 2 * delta)
 	
 	var was_on_floor = is_on_floor()
 	
@@ -56,12 +116,7 @@ func _physics_process(delta: float) -> void:
 	if was_on_floor != is_on_floor():
 		coyote_time.start()
 	
-	if Input.is_action_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS):
-		print("started sprinting")
-		#replace magic number with sprint speed variable in item autoload
-		actual_speed = base_speed + 200.0
-	else:
-		actual_speed = base_speed
+	
 	
 	
 	
