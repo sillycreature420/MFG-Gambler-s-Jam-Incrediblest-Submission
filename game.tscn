@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://1qon376lgmjv"]
 
 [ext_resource type="PackedScene" uid="uid://bbtay0o5oe6l3" path="res://game/Character/character.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://bc5iyec3j1xqk" path="res://game/Items/item_pickup.tscn" id="2_e2o6t"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nwdj6"]
 
@@ -52,3 +53,6 @@ z_index = -1
 position = Vector2(126.95001, -20.999998)
 scale = Vector2(0.9715616, 1)
 texture = SubResource("GradientTexture2D_feb5d")
+
+[node name="ItemPickup" parent="." unique_id=1849528261 instance=ExtResource("2_e2o6t")]
+position = Vector2(283, -25)
