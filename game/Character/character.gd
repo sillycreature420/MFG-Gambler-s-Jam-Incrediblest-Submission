@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name PlayerCharacter
 
 @export var base_speed : float = 300.0 
-@export var base_jump_speed : float = -400
+@export var base_jump_speed : float = -500
 
 @onready var actual_speed : float = base_speed
 @onready var actual_jump_speed : float = base_jump_speed
@@ -10,14 +10,26 @@ class_name PlayerCharacter
 @onready var coyote_time : Timer = $CoyoteTime
 
 const ACCELERATION = 5
+const GRAVITY = 300
+
+func get_character_gravity() -> Vector2:
+	if velocity.y < 0:
+		return get_gravity()
+	else:
+		return get_gravity() * 1.5
+
+
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	if Input.is_action_just_pressed("up") and (is_on_floor() or not coyote_time.is_stopped()):
-		velocity.y = actual_jump_speed
+		velocity += get_character_gravity() * delta
 	
+	if is_on_floor() or not coyote_time.is_stopped():
+		if Input.is_action_just_pressed("up"):
+			velocity.y = actual_jump_speed
+	if velocity.y < 0:
+		if Input.is_action_just_released("up"):
+			velocity.y *= 0.5
 	
 	var direction := Input.get_axis("left", "right")
 	if direction:
