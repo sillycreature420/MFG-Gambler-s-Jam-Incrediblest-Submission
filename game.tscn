@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://1qon376lgmjv"]
 
 [ext_resource type="PackedScene" uid="uid://bbtay0o5oe6l3" path="res://game/Character/character.tscn" id="1_80nbo"]
-[ext_resource type="PackedScene" uid="uid://bc5iyec3j1xqk" path="res://game/Items/item_pickup.tscn" id="2_e2o6t"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nwdj6"]
 
@@ -27,6 +26,3 @@ texture = SubResource("GradientTexture2D_80nbo")
 
 [node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_80nbo")]
 position = Vector2(1, -55)
-
-[node name="ItemPickup" parent="." unique_id=1849528261 instance=ExtResource("2_e2o6t")]
-position = Vector2(235, -27)
