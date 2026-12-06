@@ -16,7 +16,11 @@ func _ready() -> void:
 	pass
 
 func set_item_sprite():
-	item_sprite.texture = ItemsObtained.item_pickup_sprite[item_type]
+	if ItemsObtained.item_pickup_sprite.has(item_type):
+		item_sprite.texture = ItemsObtained.item_pickup_sprite[item_type]
+	else:
+		push_error("There is no item sprite for the " + ItemsObtained.AVAILABLE_ITEMS.keys()[item_type] + " item" )
+		
 	pass
 
 func attempt_pickup(body : Node2D):
