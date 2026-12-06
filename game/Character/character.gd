@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name PlayerCharacter
 
 @export var base_speed : float = 300.0 
 @export var base_jump_speed : float = -400
@@ -6,8 +7,9 @@ extends CharacterBody2D
 @onready var actual_speed : float = base_speed
 @onready var actual_jump_speed : float = base_jump_speed
 
-
 @onready var coyote_time : Timer = $CoyoteTime
+
+const ACCELERATION = 5
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -19,9 +21,9 @@ func _physics_process(delta: float) -> void:
 	
 	var direction := Input.get_axis("left", "right")
 	if direction:
-		velocity.x = direction * actual_speed
+		velocity.x = move_toward(velocity.x, direction * actual_speed, actual_speed * ACCELERATION * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, actual_speed)
+		velocity.x = move_toward(velocity.x, 0, actual_speed * ACCELERATION * 2 * delta)
 	
 	var was_on_floor = is_on_floor()
 	
