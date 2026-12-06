@@ -3,7 +3,6 @@ class_name ItemsObtainedList
 
 enum AVAILABLE_ITEMS{
 		SPRINT_BOOTS,
-		SPRING_BOOTS,
 		DRILL,
 	}
 
