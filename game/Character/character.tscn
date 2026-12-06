@@ -4,18 +4,21 @@
 [ext_resource type="Texture2D" uid="uid://by30e22teqmfy" path="res://assets/art/gameJamJim (Character Sprite).png" id="2_ctwmx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nwdj6"]
-radius = 19.0
+radius = 12.0
 height = 64.0
 
 [node name="Character" type="CharacterBody2D" unique_id=1458229139]
 script = ExtResource("1_xx2iq")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=801762266]
-position = Vector2(4.5, -1.5)
-scale = Vector2(0.058072753, 0.04639463)
+position = Vector2(3.4999995, -1.5)
+scale = Vector2(0.056796428, 0.04639463)
 texture = ExtResource("2_ctwmx")
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1490680875]
 shape = SubResource("CapsuleShape2D_nwdj6")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=2075420715]
+
+[node name="CoyoteTime" type="Timer" parent="." unique_id=1916957038]
+wait_time = 0.025

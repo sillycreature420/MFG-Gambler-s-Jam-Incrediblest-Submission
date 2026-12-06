@@ -12,6 +12,19 @@ metadata/_snap_enabled = true
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_80nbo"]
 gradient = SubResource("Gradient_80nbo")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nwdj6"]
+size = Vector2(79, 62)
+
+[sub_resource type="Gradient" id="Gradient_e2o6t"]
+offsets = PackedFloat32Array(0, 0.1, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.5, 0.5, 0.5, 1, 1, 1, 1, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_feb5d"]
+gradient = SubResource("Gradient_e2o6t")
+width = 79
+height = 62
+
 [node name="Game" type="Node2D" unique_id=1957412529]
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1192133038]
@@ -19,10 +32,23 @@ gradient = SubResource("Gradient_80nbo")
 [node name="CollisionShape" type="CollisionShape2D" parent="Floor" unique_id=249146454]
 shape = SubResource("WorldBoundaryShape2D_nwdj6")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1121922063]
+[node name="Background" type="Sprite2D" parent="." unique_id=1121922063]
+z_index = -15
 rotation = -1.5707964
 scale = Vector2(15, 15)
 texture = SubResource("GradientTexture2D_80nbo")
 
 [node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_80nbo")]
 position = Vector2(1, -55)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1400105443]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="StaticBody2D" unique_id=1362881330]
+position = Vector2(125.5, -21)
+shape = SubResource("RectangleShape2D_nwdj6")
+
+[node name="Background" type="Sprite2D" parent="StaticBody2D" unique_id=299428872]
+z_index = -1
+position = Vector2(126.95001, -20.999998)
+scale = Vector2(0.9715616, 1)
+texture = SubResource("GradientTexture2D_feb5d")
