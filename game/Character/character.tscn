@@ -21,4 +21,5 @@ shape = SubResource("CapsuleShape2D_nwdj6")
 [node name="Camera" type="Camera2D" parent="." unique_id=2075420715]
 
 [node name="CoyoteTime" type="Timer" parent="." unique_id=1916957038]
-wait_time = 0.025
+wait_time = 0.185
+one_shot = true
