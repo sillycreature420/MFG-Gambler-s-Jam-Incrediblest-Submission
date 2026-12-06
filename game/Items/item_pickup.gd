@@ -19,9 +19,10 @@ func set_item_sprite():
 	item_sprite.texture = ItemsObtained.item_pickup_sprite[item_type]
 	pass
 
-func attempt_pickup(body : PhysicsBody2D):
+func attempt_pickup(body : Node2D):
 	
 	if body is CharacterBody2D:
 		ItemsObtained.add_item(item_type)
-	
+	else:
+		pass
 	pass

@@ -26,10 +26,6 @@ func add_item(new_item_gained : AVAILABLE_ITEMS) -> bool:
 		items_obtained.append(new_item_gained)
 		print(str(new_item_gained) + " added to list of obtained items")
 		return true
-	
-	push_error("You should never be seeing this")
-	
-	pass
 
 func has_item(item_to_check : AVAILABLE_ITEMS) -> bool:
 	
