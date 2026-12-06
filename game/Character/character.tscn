@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://yerynjaywg10" path="res://game/Character/character.gd" id="1_xx2iq"]
 [ext_resource type="Texture2D" uid="uid://by30e22teqmfy" path="res://assets/art/gameJamJim (Character Sprite).png" id="2_ctwmx"]
+[ext_resource type="PackedScene" uid="uid://ghltksfprgr" path="res://game/GameTimer/game_timer.tscn" id="3_ctwmx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nwdj6"]
 radius = 12.0
@@ -19,6 +20,10 @@ texture = ExtResource("2_ctwmx")
 shape = SubResource("CapsuleShape2D_nwdj6")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=2075420715]
+
+[node name="GameTimer" parent="Camera" unique_id=1399136804 instance=ExtResource("3_ctwmx")]
+offset_top = -314.0
+offset_bottom = -314.0
 
 [node name="CoyoteTime" type="Timer" parent="." unique_id=1916957038]
 wait_time = 0.185
