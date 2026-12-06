@@ -21,11 +21,14 @@ func get_character_gravity() -> Vector2:
 
 func check_for_walljump() -> void:
 	if is_on_wall():
-		velocity.y = actual_jump_speed 
+		
 		if Input.is_action_pressed("left"):
-			velocity.x = WALLJUMP_KICKBACK
+			velocity.x = WALLJUMP_KICKBACK + actual_speed
 		elif Input.is_action_pressed("right"):
-			velocity.x = -WALLJUMP_KICKBACK
+			velocity.x = -WALLJUMP_KICKBACK + -actual_speed
+		else:
+			return
+		velocity.y = actual_jump_speed / 2
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
