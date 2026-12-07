@@ -16,12 +16,25 @@ class_name PlayerCharacter
 @onready var walljump_left_cast: RayCast2D = $WalljumpLeftCast
 
 
-
+@onready var spawn_location : Vector2 = global_position
 
 var acceleration
 
 const GRAVITY = 300
 const WALLJUMP_KICKBACK = 250
+
+func _ready() -> void:
+	TimerEventBus.timer_ended.connect(_on_timer_end)
+	TimerEventBus.game_restarted.connect(_on_restart)
+	
+
+func _on_timer_end():
+	set_physics_process(false)
+	velocity = Vector2(0,0)
+
+func _on_restart():
+	global_position = spawn_location
+	set_physics_process(true)
 
 func get_character_gravity() -> Vector2:
 	if velocity.y < 0:

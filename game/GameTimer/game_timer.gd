@@ -3,8 +3,8 @@ class_name GameTimer
 
 @onready var timer = $Timer
 @onready var timer_text = $TimerText
-@onready var camera = get_parent()
-@onready var lose_screen : LoseScreen = camera.get_node("LoseScreen")
+
+
 var remaining_time = 60
 var max_time = 60
 
@@ -24,7 +24,7 @@ func timer_second_passed() -> void:
 	remaining_time -= 1
 	if remaining_time < 0:
 		timer_text.text = "Times Up!"
-		lose_screen.start_loss_sequence()
+		TimerEventBus.timer_ended.emit()
 		timer.stop()
 		return
 	timer_text.text = str(remaining_time)

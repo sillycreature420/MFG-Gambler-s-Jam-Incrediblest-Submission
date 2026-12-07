@@ -4,3 +4,4 @@ class_name TimerEventBusClass
 signal begin_game_timer
 signal restart_game_timer
 signal timer_ended
+signal game_restarted

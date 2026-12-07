@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bc5iyec3j1xqk" path="res://game/Items/item_pickup.tscn" id="2_kwui5"]
 [ext_resource type="PackedScene" uid="uid://b0qpkuc8aim3k" path="res://game/World/level tilemap.tscn" id="3_roj5k"]
 [ext_resource type="Script" uid="uid://dlo28bvmbdjyo" path="res://game/GameTimer/start_timer_trigger.gd" id="4_kwui5"]
+[ext_resource type="PackedScene" uid="uid://ghltksfprgr" path="res://game/GameTimer/game_timer.tscn" id="5_aywq8"]
+[ext_resource type="PackedScene" uid="uid://crnc2cn4nldlk" path="res://game/Ui/lose_screen.tscn" id="6_j3ow7"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nwdj6"]
 distance = -558.55
@@ -47,7 +49,19 @@ item_type = 1
 
 [node name="StartTimerTrigger" type="Area2D" parent="." unique_id=1806419580]
 position = Vector2(353, -63)
+monitorable = false
 script = ExtResource("4_kwui5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StartTimerTrigger" unique_id=542405686]
 shape = SubResource("RectangleShape2D_ha8yi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1292064763]
+
+[node name="GameTimer" parent="CanvasLayer" unique_id=1399136804 instance=ExtResource("5_aywq8")]
+offset_left = 521.0
+offset_top = 10.0
+offset_right = 521.0
+offset_bottom = 10.0
+
+[node name="LoseScreen" parent="CanvasLayer" unique_id=876193449 instance=ExtResource("6_j3ow7")]
+visible = false
