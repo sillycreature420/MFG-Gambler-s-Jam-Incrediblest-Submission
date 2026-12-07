@@ -7,6 +7,8 @@ class_name PlayerCharacter
 @export var pre_speed_acceleration : float = 5
 @export var post_speed_acceleration : float = 2
 
+@export var fast_fall_multiplier : float = 2
+
 @onready var actual_speed : float = base_speed
 @onready var actual_jump_speed : float = base_jump_speed
 
@@ -98,7 +100,11 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if not is_on_floor():
-		velocity += get_character_gravity() * delta
+		if Input.is_action_pressed("down"):
+			velocity.y = clampf(velocity.y, 0, 99999)
+			velocity += get_character_gravity() * fast_fall_multiplier * delta
+		else:
+			velocity += get_character_gravity() * delta
 	else:
 		ItemsObtained.set_extra_jumps()
 	
@@ -114,6 +120,8 @@ func _physics_process(delta: float) -> void:
 	if velocity.y < 0:
 		if Input.is_action_just_released("up"):
 			velocity.y *= 0.5
+	
+	
 	
 	var direction := Input.get_axis("left", "right")
 	

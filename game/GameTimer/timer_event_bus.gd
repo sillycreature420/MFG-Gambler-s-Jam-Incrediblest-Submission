@@ -1,7 +1,11 @@
 extends Node
 class_name TimerEventBusClass
 
+##Call to begin the game timer
 signal begin_game_timer
+##Call to restart the game timer
 signal restart_game_timer
+##Called when the timer reaches 0
 signal timer_ended
+##Called when the "retry" button has been pressed on the lose screen
 signal game_restarted
