@@ -8,9 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://crnc2cn4nldlk" path="res://game/Ui/lose_screen.tscn" id="6_j3ow7"]
 [ext_resource type="Script" uid="uid://xdvqiy31y0sn" path="res://game/GameTimer/restart_button.gd" id="7_j3ow7"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nwdj6"]
-distance = -558.55
-
 [sub_resource type="Gradient" id="Gradient_80nbo"]
 offsets = PackedFloat32Array(0, 0.2, 0.5, 0.7, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.17349398, 0.17349398, 0.17349398, 1, 0.28915662, 0.28915662, 0.28915662, 1, 0.71566266, 0.71566266, 0.71566266, 1, 1, 1, 1, 1)
@@ -22,43 +19,78 @@ gradient = SubResource("Gradient_80nbo")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ha8yi"]
 size = Vector2(64, 128)
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nwdj6"]
+distance = -558.55
+
 [node name="Game" type="Node2D" unique_id=1957412529]
 
-[node name="Floor" type="StaticBody2D" parent="." unique_id=1192133038]
+[node name="MapVisuals" type="Node2D" parent="." unique_id=1292436009]
 
-[node name="CollisionShape" type="CollisionShape2D" parent="Floor" unique_id=249146454]
-shape = SubResource("WorldBoundaryShape2D_nwdj6")
-
-[node name="Background" type="Sprite2D" parent="." unique_id=1121922063]
+[node name="Background" type="Sprite2D" parent="MapVisuals" unique_id=1121922063]
 z_index = -15
 position = Vector2(196, -428)
 rotation = -1.5707964
 scale = Vector2(15, 32.03453)
 texture = SubResource("GradientTexture2D_80nbo")
 
-[node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_b37k0")]
-position = Vector2(1, -55)
+[node name="SprintHint" type="RichTextLabel" parent="MapVisuals" unique_id=231151243]
+offset_left = 487.0
+offset_top = -269.0
+offset_right = 547.0
+offset_bottom = -220.0
+text = "Shift |
+          v"
+scroll_active = false
 
-[node name="SprintBootsItemPickup" parent="." unique_id=1849528261 instance=ExtResource("2_kwui5")]
+[node name="WallJumpHint" type="RichTextLabel" parent="MapVisuals" unique_id=1219859668]
+offset_left = 2272.0
+offset_top = -133.0
+offset_right = 2364.0
+offset_bottom = -84.0
+text = "jump near wall"
+scroll_active = false
+
+[node name="FastfallHint" type="RichTextLabel" parent="MapVisuals" unique_id=2010779864]
+offset_left = 2539.0
+offset_top = -270.0
+offset_right = 2618.0
+offset_bottom = -230.0
+text = "|  down
+v"
+scroll_active = false
+
+[node name="MapInteractables" type="Node2D" parent="." unique_id=362470427]
+
+[node name="ItemPickups" type="Node2D" parent="MapInteractables" unique_id=1446530305]
+
+[node name="SprintBootsItemPickup" parent="MapInteractables/ItemPickups" unique_id=1849528261 instance=ExtResource("2_kwui5")]
 position = Vector2(289, -49)
 
-[node name="SpringBootsItemPickup" parent="." unique_id=308063776 instance=ExtResource("2_kwui5")]
+[node name="SpringBootsItemPickup" parent="MapInteractables/ItemPickups" unique_id=308063776 instance=ExtResource("2_kwui5")]
 position = Vector2(4586, -360)
 item_type = 1
 
-[node name="GrapplingHookItemPickup" parent="." unique_id=973653426 instance=ExtResource("2_kwui5")]
+[node name="GrapplingHookItemPickup" parent="MapInteractables/ItemPickups" unique_id=973653426 instance=ExtResource("2_kwui5")]
 position = Vector2(7869, -188)
-item_type = 1
+item_type = 3
 
-[node name="TileMapLayer2" parent="." unique_id=2074774784 instance=ExtResource("3_roj5k")]
+[node name="TileMapLayer2" parent="MapInteractables" unique_id=2074774784 instance=ExtResource("3_roj5k")]
 
-[node name="StartTimerTrigger" type="Area2D" parent="." unique_id=1806419580]
+[node name="StartTimerTrigger" type="Area2D" parent="MapInteractables" unique_id=1806419580]
 position = Vector2(353, -63)
 monitorable = false
 script = ExtResource("4_kwui5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StartTimerTrigger" unique_id=542405686]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapInteractables/StartTimerTrigger" unique_id=542405686]
 shape = SubResource("RectangleShape2D_ha8yi")
+
+[node name="DeathFloor" type="StaticBody2D" parent="MapInteractables" unique_id=1192133038]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="MapInteractables/DeathFloor" unique_id=249146454]
+shape = SubResource("WorldBoundaryShape2D_nwdj6")
+
+[node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_b37k0")]
+position = Vector2(1, -55)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1292064763]
 
@@ -71,7 +103,7 @@ offset_bottom = 10.0
 [node name="LoseScreen" parent="CanvasLayer" unique_id=876193449 instance=ExtResource("6_j3ow7")]
 visible = false
 
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=360234285]
+[node name="RestartButton" type="Button" parent="CanvasLayer" unique_id=360234285]
 custom_minimum_size = Vector2(200, 100)
 anchors_preset = 1
 anchor_left = 1.0
