@@ -12,11 +12,13 @@ func _input(_event: InputEvent) -> void:
 		if Input.is_action_just_pressed("Drill"):
 			drill_active = true
 			print("Drill started")
-		if Input.is_action_just_released("Drill") :
-			print("Drill ended")
-			drill_active = false
-			if is_drilling:
-				change_drilling_mode(false)
+		if Input.is_action_just_released("Drill"):
+			if in_object_detector.get_overlapping_bodies() == []:
+				print(in_object_detector.get_overlapping_bodies())
+				print("Drill ended")
+				drill_active = false
+				if is_drilling:
+					change_drilling_mode(false)
 
 func _process(_delta: float) -> void:
 	if drill_active == true and is_drilling == false:
@@ -41,4 +43,6 @@ func change_drilling_mode(mode: bool) -> void:
 	character.gravity_enabled = not mode
 	character.can_sprint = not mode
 	character.can_jump = not mode
-	character.velocity = character.velocity/4
+	if mode == true:
+		character.velocity = character.velocity/3
+		character.velocity.y = 0
