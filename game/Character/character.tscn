@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://yerynjaywg10" path="res://game/Character/character.gd" id="1_xx2iq"]
 [ext_resource type="Texture2D" uid="uid://by30e22teqmfy" path="res://assets/art/gameJamJim (Character Sprite).png" id="2_ctwmx"]
+[ext_resource type="Script" uid="uid://6orqqby6be15" path="res://game/Character/drill_item.gd" id="3_ctwmx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nwdj6"]
 radius = 12.0
+height = 64.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5brml"]
 height = 64.0
 
 [node name="Character" type="CharacterBody2D" unique_id=1458229139]
@@ -35,3 +39,22 @@ target_position = Vector2(25, 0)
 [node name="WalljumpLeftCast" type="RayCast2D" parent="." unique_id=533545982]
 enabled = false
 target_position = Vector2(-25, 0)
+
+[node name="DrillItem" type="Node2D" parent="." unique_id=651241835]
+script = ExtResource("3_ctwmx")
+
+[node name="InObjectDetector" type="Area2D" parent="DrillItem" unique_id=2035462994]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="DrillItem/InObjectDetector" unique_id=526768572]
+shape = SubResource("CapsuleShape2D_5brml")
+
+[node name="Casts" type="Node2D" parent="DrillItem" unique_id=1998050946]
+
+[node name="DrillLeftCast" type="RayCast2D" parent="DrillItem/Casts" unique_id=1543579601]
+enabled = false
+target_position = Vector2(-40, 0)
+
+[node name="DrillRightCast" type="RayCast2D" parent="DrillItem/Casts" unique_id=620881818]
+rotation = -3.1415925
+enabled = false
+target_position = Vector2(-40, 0)

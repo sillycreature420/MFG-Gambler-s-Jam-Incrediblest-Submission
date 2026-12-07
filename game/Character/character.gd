@@ -22,7 +22,9 @@ class_name PlayerCharacter
 
 var acceleration
 var using_grappling_hook : bool = false
-
+var gravity_enabled = true
+var can_sprint = true
+var can_jump = true
 
 const GRAVITY = 300
 const WALLJUMP_KICKBACK = 250
@@ -42,6 +44,8 @@ func _on_restart():
 	set_physics_process(true)
 
 func get_character_gravity() -> Vector2:
+	if not gravity_enabled:
+		return Vector2(0,0)
 	if velocity.y < 0:
 		return get_gravity()
 	else:
@@ -108,7 +112,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	
 	##Check if sprinting, if yes increase actual speed
-	if Input.is_action_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS):
+	if Input.is_action_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS) and can_sprint:
 		#replace magic number with sprint speed variable in item autoload
 		actual_speed = base_speed + ItemsObtained.sprint_boot_speed
 	else:
@@ -124,7 +128,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		ItemsObtained.set_extra_jumps()
 	
-	if Input.is_action_just_pressed("up"):
+	if Input.is_action_just_pressed("up") and can_jump:
 		if is_on_floor() or not coyote_time.is_stopped():
 			velocity.y = actual_jump_speed
 		elif check_for_walljump():

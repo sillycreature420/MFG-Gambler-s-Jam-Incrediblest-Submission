@@ -68,6 +68,10 @@ script = ExtResource("1_awbs8")
 [node name="SprintBootsItemPickup" parent="MapInteractables/ItemPickups" unique_id=1849528261 instance=ExtResource("2_kwui5")]
 position = Vector2(289, -49)
 
+[node name="SprintBootsItemPickup2" parent="MapInteractables/ItemPickups" unique_id=388945753 instance=ExtResource("2_kwui5")]
+position = Vector2(289, -82)
+item_type = 2
+
 [node name="SpringBootsItemPickup" parent="MapInteractables/ItemPickups" unique_id=308063776 instance=ExtResource("2_kwui5")]
 position = Vector2(4586, -360)
 item_type = 1
