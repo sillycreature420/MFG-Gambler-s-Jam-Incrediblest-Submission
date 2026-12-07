@@ -38,10 +38,10 @@ texture = SubResource("GradientTexture2D_80nbo")
 [node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_b37k0")]
 position = Vector2(1, -55)
 
-[node name="ItemPickup" parent="." unique_id=1849528261 instance=ExtResource("2_kwui5")]
-position = Vector2(356, -42)
+[node name="SprintBootsItemPickup" parent="." unique_id=1849528261 instance=ExtResource("2_kwui5")]
+position = Vector2(289, -49)
 
-[node name="ItemPickup2" parent="." unique_id=308063776 instance=ExtResource("2_kwui5")]
+[node name="SpringBootsItemPickup" parent="." unique_id=308063776 instance=ExtResource("2_kwui5")]
 position = Vector2(4586, -360)
 item_type = 1
 

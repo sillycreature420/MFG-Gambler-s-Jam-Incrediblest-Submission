@@ -15,9 +15,10 @@ script = ExtResource("1_1u2f6")
 layout_mode = 0
 offset_left = -64.0
 offset_top = -11.0
-offset_right = 64.0
+offset_right = 135.0
 offset_bottom = 14.0
-text = "60"
+text = "What a wonderful day"
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 

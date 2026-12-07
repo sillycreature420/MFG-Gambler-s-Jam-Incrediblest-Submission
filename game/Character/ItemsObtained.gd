@@ -53,6 +53,7 @@ func add_item(new_item_gained : AVAILABLE_ITEMS) -> bool:
 	else:
 		items_obtained.append(new_item_gained)
 		print(str(new_item_gained) + " added to list of obtained items")
+		TimerEventBus.item_obtained.emit()
 		return true
 
 func has_item(item_to_check : AVAILABLE_ITEMS) -> bool:

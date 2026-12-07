@@ -9,3 +9,5 @@ signal restart_game_timer
 signal timer_ended
 ##Called when the "retry" button has been pressed on the lose screen
 signal game_restarted
+##Called when an item is added to the list
+signal item_obtained

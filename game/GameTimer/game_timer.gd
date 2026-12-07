@@ -6,11 +6,15 @@ class_name GameTimer
 
 
 var remaining_time = 60
-var max_time = 60
+var max_time = 10
 
 func _ready() -> void:
 	TimerEventBus.begin_game_timer.connect(start_timer)
 	TimerEventBus.restart_game_timer.connect(restart)
+	TimerEventBus.item_obtained.connect(increase_max_time)
+
+func increase_max_time(time_increase : float = 10):
+	max_time += time_increase
 
 func restart() -> void:
 	remaining_time = max_time
