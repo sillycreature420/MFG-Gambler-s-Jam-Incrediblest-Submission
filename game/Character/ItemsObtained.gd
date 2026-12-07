@@ -5,6 +5,7 @@ enum AVAILABLE_ITEMS{
 		SPRINT_BOOTS,
 		SPRING_BOOTS,
 		DRILL,
+		GRAPPLING_HOOK,
 	}
 
 var item_pickup_sprite : Dictionary[AVAILABLE_ITEMS, CompressedTexture2D] = {
