@@ -8,7 +8,7 @@
 script = ExtResource("1_q6hqx")
 
 [node name="ItemSprite" type="Sprite2D" parent="." unique_id=1417746146]
-scale = Vector2(0.058, 0.046)
+scale = Vector2(0.1, 0.1)
 
 [node name="PickupArea" type="Area2D" parent="." unique_id=141265235]
 
