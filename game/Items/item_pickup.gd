@@ -27,7 +27,7 @@ func set_item_sprite():
 
 func attempt_pickup(body : Node2D):
 	
-	if body is CharacterBody2D:
+	if body is PlayerCharacter:
 		ItemsObtained.add_item(item_type)
 		queue_free()
 	else:

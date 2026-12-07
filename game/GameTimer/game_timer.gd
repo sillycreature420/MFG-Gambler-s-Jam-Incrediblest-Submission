@@ -9,7 +9,8 @@ var remaining_time = 60
 var max_time = 60
 
 func _ready() -> void:
-	start_timer()
+	TimerEventBus.begin_game_timer.connect(start_timer)
+	TimerEventBus.restart_game_timer.connect(restart)
 
 func restart() -> void:
 	remaining_time = max_time

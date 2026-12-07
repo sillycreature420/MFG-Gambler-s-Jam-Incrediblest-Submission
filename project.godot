@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 [autoload]
 
 ItemsObtained="*uid://b03uchdc7ynmr"
+TimerEventBus="*uid://b0sdvh2kyxgbi"
 
 [display]
 

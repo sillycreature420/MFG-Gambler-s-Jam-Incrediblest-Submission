@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bbtay0o5oe6l3" path="res://game/Character/character.tscn" id="1_b37k0"]
 [ext_resource type="PackedScene" uid="uid://bc5iyec3j1xqk" path="res://game/Items/item_pickup.tscn" id="2_kwui5"]
 [ext_resource type="PackedScene" uid="uid://b0qpkuc8aim3k" path="res://game/World/level tilemap.tscn" id="3_roj5k"]
+[ext_resource type="Script" uid="uid://dlo28bvmbdjyo" path="res://game/GameTimer/start_timer_trigger.gd" id="4_kwui5"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nwdj6"]
 distance = -558.55
@@ -14,6 +15,9 @@ metadata/_snap_enabled = true
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_80nbo"]
 gradient = SubResource("Gradient_80nbo")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ha8yi"]
+size = Vector2(64, 128)
 
 [node name="Game" type="Node2D" unique_id=1957412529]
 
@@ -40,3 +44,10 @@ position = Vector2(4586, -360)
 item_type = 1
 
 [node name="TileMapLayer2" parent="." unique_id=2074774784 instance=ExtResource("3_roj5k")]
+
+[node name="StartTimerTrigger" type="Area2D" parent="." unique_id=1806419580]
+position = Vector2(353, -63)
+script = ExtResource("4_kwui5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartTimerTrigger" unique_id=542405686]
+shape = SubResource("RectangleShape2D_ha8yi")
