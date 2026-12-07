@@ -11,6 +11,7 @@ script = ExtResource("1_q6hqx")
 scale = Vector2(0.1, 0.1)
 
 [node name="PickupArea" type="Area2D" parent="." unique_id=141265235]
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1191578018]
 shape = SubResource("CircleShape2D_ha8yi")

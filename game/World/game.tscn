@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://1qon376lgmjv"]
 
+[ext_resource type="Script" uid="uid://cnysxpfvt7yb5" path="res://game/World/map_interactables.gd" id="1_awbs8"]
 [ext_resource type="PackedScene" uid="uid://bbtay0o5oe6l3" path="res://game/Character/character.tscn" id="1_b37k0"]
 [ext_resource type="PackedScene" uid="uid://bc5iyec3j1xqk" path="res://game/Items/item_pickup.tscn" id="2_kwui5"]
 [ext_resource type="PackedScene" uid="uid://b0qpkuc8aim3k" path="res://game/World/level tilemap.tscn" id="3_roj5k"]
@@ -60,6 +61,7 @@ v"
 scroll_active = false
 
 [node name="MapInteractables" type="Node2D" parent="." unique_id=362470427]
+script = ExtResource("1_awbs8")
 
 [node name="ItemPickups" type="Node2D" parent="MapInteractables" unique_id=1446530305]
 
@@ -78,6 +80,7 @@ item_type = 3
 
 [node name="StartTimerTrigger" type="Area2D" parent="MapInteractables" unique_id=1806419580]
 position = Vector2(353, -63)
+collision_mask = 2
 monitorable = false
 script = ExtResource("4_kwui5")
 
@@ -89,8 +92,11 @@ shape = SubResource("RectangleShape2D_ha8yi")
 [node name="CollisionShape" type="CollisionShape2D" parent="MapInteractables/DeathFloor" unique_id=249146454]
 shape = SubResource("WorldBoundaryShape2D_nwdj6")
 
+[node name="GrapplingHookContainer" type="Node2D" parent="MapInteractables" unique_id=921538252]
+
 [node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_b37k0")]
 position = Vector2(1, -55)
+collision_layer = 2
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1292064763]
 

@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 class_name ItemsObtainedList
 
 enum AVAILABLE_ITEMS{
@@ -14,7 +14,7 @@ var item_pickup_sprite : Dictionary[AVAILABLE_ITEMS, CompressedTexture2D] = {
 }
 
 var items_obtained : Array[AVAILABLE_ITEMS]
-
+var player_character : PlayerCharacter
 #region Sprint Boot values
 
 var sprint_boot_speed : float = 300
@@ -39,6 +39,24 @@ func remove_extra_jumps(delta_jumps : int = 1):
 	pass
 
 #endregion
+
+#region Grappling Hook values
+
+var grappling_hook_container : Node2D
+var grappling_hook_scene : PackedScene = preload("uid://iu8m8iax0mbq")
+#endregion
+
+func create_new_grappling_hook(player_position : Vector2, ):
+	
+	var direction_to_fire_hook : Vector2 = player_position.direction_to(get_global_mouse_position())
+	var new_grappling_hook : GrapplingHook = grappling_hook_scene.instantiate()
+	
+	new_grappling_hook.global_position = player_character.global_position
+	grappling_hook_container.add_child(new_grappling_hook)
+	new_grappling_hook.cast_grapple(direction_to_fire_hook, player_character)
+	
+	pass
+	
 
 
 func load_player_resource():

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://iu8m8iax0mbq"]
+
+[ext_resource type="Script" uid="uid://cf8ko44tugurf" path="res://game/Items/grapple.gd" id="1_bbm3a"]
+[ext_resource type="Texture2D" uid="uid://c0wb0uvlxmeuh" path="res://assets/art/placeholder_grapple_claw.png" id="2_7qwy3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qwhg"]
+size = Vector2(23, 13)
+
+[node name="Grapple" type="RigidBody2D" unique_id=76963463]
+gravity_scale = 0.1
+script = ExtResource("1_bbm3a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=892097877]
+texture = ExtResource("2_7qwy3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=975200272]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1183620242]
+position = Vector2(1.5, -5.5)
+shape = SubResource("RectangleShape2D_6qwhg")

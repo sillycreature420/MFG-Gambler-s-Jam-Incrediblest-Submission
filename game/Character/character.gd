@@ -21,6 +21,8 @@ class_name PlayerCharacter
 @onready var spawn_location : Vector2 = global_position
 
 var acceleration
+var using_grappling_hook : bool = false
+
 
 const GRAVITY = 300
 const WALLJUMP_KICKBACK = 250
@@ -28,6 +30,7 @@ const WALLJUMP_KICKBACK = 250
 func _ready() -> void:
 	TimerEventBus.timer_ended.connect(_on_timer_end)
 	TimerEventBus.game_restarted.connect(_on_restart)
+	ItemsObtained.player_character = self
 	
 
 func _on_timer_end():
@@ -87,8 +90,18 @@ func cast_rays() -> int:
 	print("no wall")
 	return 0
 	
-	
 
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("LeftClick") and !using_grappling_hook and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.GRAPPLING_HOOK):
+		##create a grappling hook
+		##cast it
+		print("cast")
+		using_grappling_hook = true
+		
+		ItemsObtained.create_new_grappling_hook(global_position)
+		
+		pass
+	pass
 func _physics_process(delta: float) -> void:
 	
 	##Check if sprinting, if yes increase actual speed
