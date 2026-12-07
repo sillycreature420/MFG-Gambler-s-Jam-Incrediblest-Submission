@@ -92,7 +92,10 @@ func cast_rays() -> int:
 	
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("LeftClick") and !using_grappling_hook and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.GRAPPLING_HOOK):
+	if Input.is_action_just_pressed("LeftClick") and \
+	 !using_grappling_hook and \
+	 ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.GRAPPLING_HOOK) and \
+	 is_physics_processing():
 		##create a grappling hook
 		##cast it
 		print("cast")
