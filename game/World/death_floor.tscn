@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dp8b7sgwyoyuk"]
+
+[ext_resource type="Script" uid="uid://dltovhxqd4uae" path="res://game/World/death_floor.gd" id="1_14wqf"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nwdj6"]
+distance = -558.55
+
+[node name="DeathFloor" type="StaticBody2D" unique_id=293138638]
+script = ExtResource("1_14wqf")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=257284015]
+shape = SubResource("WorldBoundaryShape2D_nwdj6")
+
+[node name="DeathDetector" type="Area2D" parent="." unique_id=729960725]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="DeathDetector" unique_id=2092276990]
+position = Vector2(0, -6)
+shape = SubResource("WorldBoundaryShape2D_nwdj6")
