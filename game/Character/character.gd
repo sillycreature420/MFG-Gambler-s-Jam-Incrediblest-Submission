@@ -24,6 +24,7 @@ var acceleration
 var using_grappling_hook : bool = false
 var gravity_enabled = true
 var can_sprint = true
+var can_grapple = true
 var can_jump = true
 
 const GRAVITY = 300
@@ -95,11 +96,12 @@ func cast_rays() -> int:
 	return 0
 	
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("LeftClick") and \
 	 !using_grappling_hook and \
 	 ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.GRAPPLING_HOOK) and \
-	 is_physics_processing():
+	 is_physics_processing() and \
+	can_grapple == true:
 		##create a grappling hook
 		##cast it
 		print("cast")

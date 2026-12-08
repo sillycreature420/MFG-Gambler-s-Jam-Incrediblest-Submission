@@ -16,7 +16,7 @@ func _ready() -> void:
 	area_2d.body_entered.connect(on_grapple_grab)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	
 	if locked_onto_body and Input.is_action_pressed("LeftClick") and !returning:
 		##FIXME holy freaking zoom goes so fast

@@ -3,6 +3,7 @@ class_name Drill_Item
 
 var drill_active = false
 var is_drilling = false
+const DRILLING_SPEED_BUFFER: int = 2 # How much velocity is lost when drilling
 @onready var character : PlayerCharacter = get_parent()
 @onready var in_object_detector : Area2D = $InObjectDetector
 @onready var casts : Node2D = $Casts
@@ -21,7 +22,7 @@ func _input(_event: InputEvent) -> void:
 					change_drilling_mode(false)
 
 func _process(_delta: float) -> void:
-	if drill_active == true and is_drilling == false:
+	if drill_active == true and is_drilling == false and character.using_grappling_hook == false:
 		for cast: RayCast2D in casts.get_children():
 			cast.force_raycast_update()
 			if cast.get_collider():
@@ -43,6 +44,10 @@ func change_drilling_mode(mode: bool) -> void:
 	character.gravity_enabled = not mode
 	character.can_sprint = not mode
 	character.can_jump = not mode
+	character.can_grapple = not mode
 	if mode == true:
-		character.velocity = character.velocity/3
+		character.velocity = character.velocity/DRILLING_SPEED_BUFFER
 		character.velocity.y = 0
+	elif not Input.is_action_pressed("Drill"):
+		drill_active = false
+		
