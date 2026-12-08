@@ -42,6 +42,7 @@ func _on_timer_end():
 
 func _on_restart():
 	global_position = spawn_location
+	using_grappling_hook = false
 	set_physics_process(true)
 
 func get_character_gravity() -> Vector2:

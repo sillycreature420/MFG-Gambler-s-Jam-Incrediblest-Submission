@@ -12,9 +12,14 @@ var returning : bool = false
 var locked_onto_body : bool = false
 var player_character : PlayerCharacter
 
+var restarted = false
+
 func _ready() -> void:
 	area_2d.body_entered.connect(on_grapple_grab)
+	TimerEventBus.timer_ended.connect(restart)
 
+func restart() -> void:
+	queue_free()
 
 func _physics_process(_delta: float) -> void:
 	
