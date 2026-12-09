@@ -57,15 +57,9 @@ func _physics_process(delta: float) -> void:
 				drill_kick_strength = clampf(drill_kick_strength, 300, 9999999)
 				
 				
-				##reduce the hitbox of the detector while drilling so leaving feels snappier and faster
-				#FIXME using get kinda sucks here but getting it to work first
-				var collision_shape : CollisionShape2D = in_object_detector.get_child(0) as CollisionShape2D
-				
-				#collision_shape.shape
 				
 				
 				change_drilling_mode(true)
-				print("I'm drill drill drilling")
 		
 		elif is_drilling:
 			
@@ -79,6 +73,7 @@ func _physics_process(delta: float) -> void:
 			
 			print("exiting wall")
 			character.velocity += find_angle_vector_between_player_and_mouse() * drill_kick_strength
+			
 			
 			change_drilling_mode(false)
 	

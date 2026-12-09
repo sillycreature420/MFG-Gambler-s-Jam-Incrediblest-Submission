@@ -84,3 +84,8 @@ func has_item(item_to_check : AVAILABLE_ITEMS) -> bool:
 	else:
 		#item was NOT found in item list :(
 		return false
+
+
+func _unhandled_input(_event: InputEvent) -> void:
+	##this is to try fix the right click bug on the web
+	pass
