@@ -23,6 +23,9 @@ texture = ExtResource("2_ctwmx")
 shape = SubResource("CapsuleShape2D_nwdj6")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=2075420715]
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 12.0
 
 [node name="CoyoteTime" type="Timer" parent="." unique_id=1916957038]
 wait_time = 0.185
