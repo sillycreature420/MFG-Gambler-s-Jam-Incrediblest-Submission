@@ -13,10 +13,13 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func _on_body_push(body : Node2D):
-	
+	print("body found")
 	if body is PlayerCharacter:
+		print("hit by character")
 		end.linear_velocity = body.velocity
+		
+		end.angular_velocity = (body.velocity.length() / 100) * sign(body.velocity.x)
 
 
 func _draw() -> void:
-	draw_line(anchor.global_position, end.global_position, color_of_connection)
+	draw_line(anchor.position, end.position, color_of_connection)
