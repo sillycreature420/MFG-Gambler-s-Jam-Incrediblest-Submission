@@ -10,7 +10,7 @@ const DRILLING_SPEED_BUFFER: int = 2 # How much velocity is lost when drilling
 @onready var drill_left_cast: RayCast2D = $Casts/DrillLeftCast
 @onready var drill_right_cast: RayCast2D = $Casts/DrillRightCast
 
-var drill_speed : float = 800
+var drill_speed : float = 300
 var drill_kick_strength : float
 
 var casts : Array[RayCast2D]
@@ -42,9 +42,9 @@ func check_rays_for_walls(_casts : Array[RayCast2D]) -> bool:
 	return false
 	
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	
-	print(delta)
+	
 	
 	if drill_active:
 		
@@ -88,6 +88,7 @@ func move_player_towards_mouse(delta : float):
 	pass
 
 func find_angle_vector_between_player_and_mouse() -> Vector2:
+	
 	return (get_global_mouse_position() - character.global_position).normalized()
 
 func change_drilling_mode(mode: bool) -> void:
