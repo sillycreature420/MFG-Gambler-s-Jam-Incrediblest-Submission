@@ -23,7 +23,7 @@ class_name PlayerCharacter
 var acceleration
 var using_grappling_hook : bool = false
 var gravity_enabled = true
-var can_sprint = true
+var can_move = true
 var can_grapple = true
 var can_jump = true
 
@@ -38,10 +38,11 @@ func _ready() -> void:
 
 func _on_timer_end():
 	set_physics_process(false)
-	velocity = Vector2(0,0)
+	velocity = Vector2.ZERO
 
 func _on_restart():
 	global_position = spawn_location
+	velocity = Vector2.ZERO
 	using_grappling_hook = false
 	set_physics_process(true)
 
@@ -102,7 +103,7 @@ func _process(_delta: float) -> void:
 	 !using_grappling_hook and \
 	 ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.GRAPPLING_HOOK) and \
 	 is_physics_processing() and \
-	can_grapple == true:
+	 can_grapple == true:
 		##create a grappling hook
 		##cast it
 		print("cast")
@@ -112,10 +113,12 @@ func _process(_delta: float) -> void:
 		
 		pass
 	pass
-func _physics_process(delta: float) -> void:
+
+
+func movement(delta: float):
 	
 	##Check if sprinting, if yes increase actual speed
-	if Input.is_action_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS) and can_sprint:
+	if Input.is_action_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS) and can_move:
 		#replace magic number with sprint speed variable in item autoload
 		actual_speed = base_speed + ItemsObtained.sprint_boot_speed
 	else:
@@ -163,6 +166,16 @@ func _physics_process(delta: float) -> void:
 	else:
 		##if no direction, come to a stop quickly
 		velocity.x = move_toward(velocity.x, 0, actual_speed * pre_speed_acceleration * 2 * delta)
+	
+	
+
+
+
+func _physics_process(delta: float) -> void:
+	
+	if can_move: 
+		movement(delta)
+	
 	
 	var was_on_floor = is_on_floor()
 	
