@@ -17,6 +17,8 @@ class_name PlayerCharacter
 @onready var walljump_right_cast: RayCast2D = $WalljumpRightCast
 @onready var walljump_left_cast: RayCast2D = $WalljumpLeftCast
 
+@onready var collision_shape: CollisionShape2D = $CollisionShape
+
 
 @onready var spawn_location : Vector2 = global_position
 
@@ -139,7 +141,8 @@ func movement(delta: float):
 			velocity.y = actual_jump_speed
 		elif check_for_walljump():
 			pass
-		elif ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRING_BOOTS) and ItemsObtained.spring_boot_available_extra_jumps > 0:
+		elif ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRING_BOOTS) and \
+		ItemsObtained.spring_boot_available_extra_jumps > 0:
 			velocity.y = actual_jump_speed
 			ItemsObtained.remove_extra_jumps()
 		

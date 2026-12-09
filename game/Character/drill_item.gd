@@ -32,9 +32,9 @@ func _input(_event: InputEvent) -> void:
 				if is_drilling:
 					change_drilling_mode(false)
 
-func check_rays_for_walls(casts : Array[RayCast2D]) -> bool:
+func check_rays_for_walls(_casts : Array[RayCast2D]) -> bool:
 	
-	for cast in casts:
+	for cast in _casts:
 		cast.force_raycast_update()
 		if cast.get_collider():
 			return true
@@ -43,6 +43,8 @@ func check_rays_for_walls(casts : Array[RayCast2D]) -> bool:
 	
 
 func _process(delta: float) -> void:
+	
+	print(delta)
 	
 	if drill_active:
 		
@@ -59,7 +61,7 @@ func _process(delta: float) -> void:
 				#FIXME using get kinda sucks here but getting it to work first
 				var collision_shape : CollisionShape2D = in_object_detector.get_child(0) as CollisionShape2D
 				
-				collision_shape.shape
+				#collision_shape.shape
 				
 				
 				change_drilling_mode(true)
@@ -91,7 +93,7 @@ func find_angle_vector_between_player_and_mouse() -> Vector2:
 func change_drilling_mode(mode: bool) -> void:
 	is_drilling = mode
 
-	character.get_node("CollisionShape").set_deferred("disabled", mode)
+	character.collision_shape.set_deferred("disabled", mode)
 	character.gravity_enabled = not mode
 	character.can_move = not mode
 	character.can_jump = not mode
