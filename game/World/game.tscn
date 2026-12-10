@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cnysxpfvt7yb5" path="res://game/World/map_interactables.gd" id="1_awbs8"]
 [ext_resource type="PackedScene" uid="uid://bbtay0o5oe6l3" path="res://game/Character/character.tscn" id="1_b37k0"]
+[ext_resource type="Texture2D" uid="uid://uwn5tvii3tm7" path="res://assets/art/zone4background.png" id="1_f8w1m"]
 [ext_resource type="PackedScene" uid="uid://bc5iyec3j1xqk" path="res://game/Items/item_pickup.tscn" id="2_kwui5"]
 [ext_resource type="PackedScene" uid="uid://b0qpkuc8aim3k" path="res://game/World/level tilemap.tscn" id="3_roj5k"]
 [ext_resource type="Script" uid="uid://dlo28bvmbdjyo" path="res://game/GameTimer/start_timer_trigger.gd" id="4_kwui5"]
@@ -11,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://rjgtdwtduj0i" path="res://assets/art/tree.png" id="6_ebnpm"]
 [ext_resource type="PackedScene" uid="uid://crnc2cn4nldlk" path="res://game/Ui/lose_screen.tscn" id="6_j3ow7"]
 [ext_resource type="Script" uid="uid://xdvqiy31y0sn" path="res://game/GameTimer/restart_button.gd" id="7_j3ow7"]
+[ext_resource type="PackedScene" uid="uid://chulcrgpj8p0f" path="res://game/World/dangly_sprite_tree.tscn" id="13_enxiq"]
 
 [sub_resource type="Gradient" id="Gradient_80nbo"]
 offsets = PackedFloat32Array(0, 0.2, 0.5, 0.7, 1)
@@ -27,12 +29,18 @@ size = Vector2(64, 2500)
 
 [node name="MapVisuals" type="Node2D" parent="." unique_id=1292436009]
 
-[node name="Background" type="Sprite2D" parent="MapVisuals" unique_id=1121922063]
+[node name="Background2" type="Sprite2D" parent="MapVisuals" unique_id=1339206450]
 z_index = -15
-position = Vector2(196, -428)
+position = Vector2(990.00006, -489)
 rotation = -1.5707964
-scale = Vector2(15, 32.03453)
+scale = Vector2(39.904163, 103.10935)
 texture = SubResource("GradientTexture2D_80nbo")
+
+[node name="Background3" type="Sprite2D" parent="MapVisuals" unique_id=1681753667]
+z_index = -15
+position = Vector2(7216, -524)
+scale = Vector2(6.6811423, 5.726)
+texture = ExtResource("1_f8w1m")
 
 [node name="SprintHint" type="RichTextLabel" parent="MapVisuals" unique_id=231151243]
 offset_left = 487.0
@@ -102,6 +110,38 @@ shape = SubResource("RectangleShape2D_44luq")
 
 [node name="GrapplingHookContainer" type="Node2D" parent="MapInteractables" unique_id=921538252]
 
+[node name="DanglySpriteCloud" parent="MapInteractables" unique_id=366285997 instance=ExtResource("6_4fg6t")]
+position = Vector2(3038, -1005)
+show_connection = true
+self_aligning = true
+
+[node name="DanglySpriteCloud2" parent="MapInteractables" unique_id=59720585 instance=ExtResource("6_4fg6t")]
+position = Vector2(3346, -1131)
+show_connection = true
+self_aligning = true
+
+[node name="DanglySpriteCloud3" parent="MapInteractables" unique_id=355494747 instance=ExtResource("6_4fg6t")]
+position = Vector2(3691, -1023)
+show_connection = true
+self_aligning = true
+
+[node name="DanglySpriteCloud4" parent="MapInteractables" unique_id=1770962127 instance=ExtResource("6_4fg6t")]
+position = Vector2(4025, -889)
+show_connection = true
+self_aligning = true
+
+[node name="DanglySpriteTree" parent="MapInteractables" unique_id=1083389096 instance=ExtResource("13_enxiq")]
+position = Vector2(1047, -17)
+
+[node name="DanglySpriteTree2" parent="MapInteractables" unique_id=1503238281 instance=ExtResource("13_enxiq")]
+position = Vector2(946, -14)
+
+[node name="DanglySpriteTree3" parent="MapInteractables" unique_id=2138676720 instance=ExtResource("13_enxiq")]
+position = Vector2(861, 18)
+
+[node name="DanglySpriteTree4" parent="MapInteractables" unique_id=643316508 instance=ExtResource("13_enxiq")]
+position = Vector2(1165, -9)
+
 [node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_b37k0")]
 position = Vector2(1, -55)
 
@@ -126,6 +166,3 @@ offset_bottom = 8.0
 grow_horizontal = 0
 text = "explode yourself"
 script = ExtResource("7_j3ow7")
-
-[node name="DanglySprite" parent="." unique_id=366285997 instance=ExtResource("6_4fg6t")]
-position = Vector2(754, -314)

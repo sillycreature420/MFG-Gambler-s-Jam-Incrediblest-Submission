@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://chulcrgpj8p0f"]
+
+[ext_resource type="PackedScene" uid="uid://sluqcohbwncb" path="res://game/World/dangly_sprite.tscn" id="1_1u2xc"]
+[ext_resource type="Texture2D" uid="uid://rjgtdwtduj0i" path="res://assets/art/tree.png" id="2_vyrg4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1u2xc"]
+size = Vector2(120, 400)
+
+[node name="DanglySprite" unique_id=366285997 instance=ExtResource("1_1u2xc")]
+self_aligning = true
+uprightness_strength = 2
+
+[node name="DampedSpringJoint2D" parent="." index="1" unique_id=1313643378]
+length = 1.0
+stiffness = 64.0
+
+[node name="DampedSpringJoint2D2" parent="." index="2" unique_id=125188577]
+length = 1.0
+stiffness = 64.0
+
+[node name="DampedSpringJoint2D3" parent="." index="3" unique_id=783044846]
+position = Vector2(5, 0)
+length = 1.0
+stiffness = 64.0
+
+[node name="End" parent="." index="4" unique_id=421096646]
+position = Vector2(1, -45)
+
+[node name="CollisionShape2D" parent="End" index="0" unique_id=1541094595]
+visible = false
+
+[node name="Sprite2D" parent="End" index="1" unique_id=2012596899]
+position = Vector2(-7, -116)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("2_vyrg4")
+
+[node name="PushArea" parent="End" index="2" unique_id=1136080170]
+position = Vector2(-5, -134)
+
+[node name="CollisionShape2D" parent="End/PushArea" index="0" unique_id=1216183573]
+shape = SubResource("RectangleShape2D_1u2xc")

@@ -122,11 +122,13 @@ func movement(delta: float):
 	
 	if Input.is_action_just_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS) and can_move:
 		PlayerEvents.started_running.emit()
+		PlayerEvents.stopped_walking.emit()
 	
 	##Check if sprinting, if yes increase actual speed
 	if Input.is_action_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS) and can_move:
 		#replace magic number with sprint speed variable in item autoload
 		actual_speed = base_speed + ItemsObtained.sprint_boot_speed
+		PlayerEvents.started_running.emit()
 	else:
 		actual_speed = base_speed
 		PlayerEvents.stopped_running.emit()
@@ -160,13 +162,15 @@ func movement(delta: float):
 	
 	
 	
-	var direction := Input.get_axis("left", "right")
 	
+	
+	var direction := Input.get_axis("left", "right")
 	
 	if direction:
 		
 		
-		PlayerEvents.started_walking.emit()
+		if !PlayerEvents.walking and is_on_floor() and !Input.is_action_pressed("Sprint"):
+			PlayerEvents.started_walking.emit()
 		
 		## If you the speed you are currently at is higher than the actual speed *and* you are holding in the
 		## direction of the speed, then make deacceleration and acceleration 0, so you can retain your speed
