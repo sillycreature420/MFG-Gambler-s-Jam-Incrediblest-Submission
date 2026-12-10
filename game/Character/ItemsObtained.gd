@@ -10,7 +10,8 @@ enum AVAILABLE_ITEMS{
 
 var item_pickup_sprite : Dictionary[AVAILABLE_ITEMS, CompressedTexture2D] = {
 	AVAILABLE_ITEMS.SPRINT_BOOTS : preload("uid://bcmbinmhkkyf7"),
-	AVAILABLE_ITEMS.SPRING_BOOTS : preload("uid://bcmbinmhkkyf7")
+	AVAILABLE_ITEMS.SPRING_BOOTS : preload("uid://bcmbinmhkkyf7"),
+	AVAILABLE_ITEMS.GRAPPLING_HOOK : preload("uid://dtmasy4pibbbg")
 }
 
 var items_obtained : Array[AVAILABLE_ITEMS]

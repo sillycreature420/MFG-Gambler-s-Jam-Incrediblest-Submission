@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://iu8m8iax0mbq"]
 
 [ext_resource type="Script" uid="uid://cf8ko44tugurf" path="res://game/Items/grapple.gd" id="1_bbm3a"]
-[ext_resource type="Texture2D" uid="uid://c0wb0uvlxmeuh" path="res://assets/art/placeholder_grapple_claw.png" id="2_7qwy3"]
+[ext_resource type="Texture2D" uid="uid://bnjg5tovo4i4b" path="res://assets/art/hand_grab_grapple_claw.png" id="2_bbm3a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6qwhg"]
 size = Vector2(23, 13)
@@ -11,9 +11,11 @@ gravity_scale = 0.1
 script = ExtResource("1_bbm3a")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=892097877]
-texture = ExtResource("2_7qwy3")
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_bbm3a")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=975200272]
+position = Vector2(-2, 5)
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1183620242]

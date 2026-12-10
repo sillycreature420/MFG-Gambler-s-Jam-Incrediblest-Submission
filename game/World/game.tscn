@@ -83,7 +83,7 @@ position = Vector2(4586, -360)
 item_type = 1
 
 [node name="GrapplingHookItemPickup" parent="MapInteractables/ItemPickups" unique_id=973653426 instance=ExtResource("2_kwui5")]
-position = Vector2(7872, -162)
+position = Vector2(7883, -223)
 item_type = 3
 
 [node name="TileMapLayer2" parent="MapInteractables" unique_id=2074774784 instance=ExtResource("3_roj5k")]

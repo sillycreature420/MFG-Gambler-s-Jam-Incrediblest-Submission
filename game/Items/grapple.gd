@@ -5,6 +5,7 @@ class_name GrapplingHook
 @export var grapple_launch_speed : float = 1000
 @export var grapple_flight_time : float = 1
 @onready var area_2d: Area2D = $Area2D
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
 
 var locked_position : Vector2 = Vector2.ZERO
@@ -42,9 +43,10 @@ func _physics_process(_delta: float) -> void:
 
 func cast_grapple(direction : Vector2, player: PlayerCharacter):
 	PlayerEvents.cast_grapple.emit()
+	
 	player_character = player
 	apply_impulse(direction * grapple_speed * 10)
-	
+	sprite_2d.rotation = direction.angle()
 	
 	await get_tree().create_timer(grapple_flight_time).timeout
 	if !locked_onto_body:
