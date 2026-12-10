@@ -135,6 +135,8 @@ func movement(delta: float):
 	
 	
 	if not is_on_floor():
+		PlayerEvents.stopped_walking.emit()
+		PlayerEvents.stopped_running.emit()
 		if Input.is_action_pressed("down"):
 			velocity.y = clampf(velocity.y, 0, 99999)
 			velocity += get_character_gravity() * fast_fall_multiplier * delta
