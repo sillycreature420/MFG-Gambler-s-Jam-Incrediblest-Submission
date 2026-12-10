@@ -55,6 +55,7 @@ func create_new_grappling_hook(player_position : Vector2, ):
 	grappling_hook_container.add_child(new_grappling_hook)
 	new_grappling_hook.cast_grapple(direction_to_fire_hook, player_character)
 	
+	
 	pass
 	
 

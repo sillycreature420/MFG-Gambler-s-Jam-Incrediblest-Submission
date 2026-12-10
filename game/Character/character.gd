@@ -119,12 +119,17 @@ func _process(_delta: float) -> void:
 
 func movement(delta: float):
 	
+	
+	if Input.is_action_just_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS) and can_move:
+		PlayerEvents.started_running.emit()
+	
 	##Check if sprinting, if yes increase actual speed
 	if Input.is_action_pressed("Sprint") and ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRINT_BOOTS) and can_move:
 		#replace magic number with sprint speed variable in item autoload
 		actual_speed = base_speed + ItemsObtained.sprint_boot_speed
 	else:
 		actual_speed = base_speed
+		PlayerEvents.stopped_running.emit()
 	
 	
 	if not is_on_floor():
@@ -139,11 +144,14 @@ func movement(delta: float):
 	if Input.is_action_just_pressed("up") and can_jump:
 		if is_on_floor() or not coyote_time.is_stopped():
 			velocity.y = actual_jump_speed
+			PlayerEvents.jumped.emit()
 		elif check_for_walljump():
+			PlayerEvents.wall_jumped.emit()
 			pass
 		elif ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRING_BOOTS) and \
 		ItemsObtained.spring_boot_available_extra_jumps > 0:
 			velocity.y = actual_jump_speed
+			PlayerEvents.double_jumped.emit()
 			ItemsObtained.remove_extra_jumps()
 		
 	if velocity.y < 0:
@@ -157,6 +165,9 @@ func movement(delta: float):
 	
 	if direction:
 		
+		
+		PlayerEvents.started_walking.emit()
+		
 		## If you the speed you are currently at is higher than the actual speed *and* you are holding in the
 		## direction of the speed, then make deacceleration and acceleration 0, so you can retain your speed
 		if abs(velocity.x) >= actual_speed and sign(velocity.x) == direction or !walljump_timer.is_stopped():
@@ -169,7 +180,8 @@ func movement(delta: float):
 	else:
 		##if no direction, come to a stop quickly
 		velocity.x = move_toward(velocity.x, 0, actual_speed * pre_speed_acceleration * 2 * delta)
-	
+		PlayerEvents.stopped_walking.emit()
+		PlayerEvents.stopped_running.emit()
 	
 
 

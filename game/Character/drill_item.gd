@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 				
 				
 				
-				
+				PlayerEvents.started_drilling.emit()
 				change_drilling_mode(true)
 		
 		elif is_drilling:
@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 			print("exiting wall")
 			character.velocity += find_angle_vector_between_player_and_mouse() * drill_kick_strength
 			
-			
+			PlayerEvents.stopped_drilling.emit()
 			change_drilling_mode(false)
 	
 
@@ -94,7 +94,7 @@ func change_drilling_mode(mode: bool) -> void:
 	character.can_move = not mode
 	character.can_jump = not mode
 	character.can_grapple = not mode
-	if mode == true:
+	if mode:
 		
 		pass
 	elif not Input.is_action_pressed("Drill"):

@@ -41,6 +41,7 @@ func _physics_process(_delta: float) -> void:
 	pass
 
 func cast_grapple(direction : Vector2, player: PlayerCharacter):
+	PlayerEvents.cast_grapple.emit()
 	player_character = player
 	apply_impulse(direction * grapple_speed * 10)
 	
@@ -56,6 +57,7 @@ func return_to_player():
 	returning = true
 	freeze = false
 	linear_velocity = Vector2.ZERO
+	PlayerEvents.stopped_grappling_in.emit()
 	pass
 
 func fly_towards_player():
@@ -75,6 +77,7 @@ func on_grapple_grab(body : Node2D):
 	print("locked onto body")
 	locked_onto_body = true
 	queue_redraw()
+	PlayerEvents.started_grappling_in.emit()
 	pass
 
 func _draw() -> void:

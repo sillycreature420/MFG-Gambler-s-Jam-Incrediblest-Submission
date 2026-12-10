@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dlo28bvmbdjyo" path="res://game/GameTimer/start_timer_trigger.gd" id="4_kwui5"]
 [ext_resource type="PackedScene" uid="uid://ghltksfprgr" path="res://game/GameTimer/game_timer.tscn" id="5_aywq8"]
 [ext_resource type="PackedScene" uid="uid://dp8b7sgwyoyuk" path="res://game/World/death_floor.tscn" id="5_xmh1u"]
+[ext_resource type="PackedScene" uid="uid://sluqcohbwncb" path="res://game/World/dangly_sprite.tscn" id="6_4fg6t"]
 [ext_resource type="Texture2D" uid="uid://rjgtdwtduj0i" path="res://assets/art/tree.png" id="6_ebnpm"]
 [ext_resource type="PackedScene" uid="uid://crnc2cn4nldlk" path="res://game/Ui/lose_screen.tscn" id="6_j3ow7"]
 [ext_resource type="Script" uid="uid://xdvqiy31y0sn" path="res://game/GameTimer/restart_button.gd" id="7_j3ow7"]
@@ -103,7 +104,6 @@ shape = SubResource("RectangleShape2D_44luq")
 
 [node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_b37k0")]
 position = Vector2(1, -55)
-collision_layer = 2
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1292064763]
 
@@ -126,3 +126,6 @@ offset_bottom = 8.0
 grow_horizontal = 0
 text = "explode yourself"
 script = ExtResource("7_j3ow7")
+
+[node name="DanglySprite" parent="." unique_id=366285997 instance=ExtResource("6_4fg6t")]
+position = Vector2(754, -314)
