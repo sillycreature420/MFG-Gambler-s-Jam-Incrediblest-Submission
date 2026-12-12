@@ -155,7 +155,9 @@ func movement(delta: float):
 		elif ItemsObtained.has_item(ItemsObtained.AVAILABLE_ITEMS.SPRING_BOOTS) and \
 		ItemsObtained.spring_boot_available_extra_jumps > 0:
 			velocity.y = actual_jump_speed
+			print("double jump")
 			PlayerEvents.double_jumped.emit()
+			EffectSpawner._spawn_effect(EffectSpawner.explosion_effect, global_position + Vector2(0, 80), 180)
 			ItemsObtained.remove_extra_jumps()
 		
 	if velocity.y < 0:

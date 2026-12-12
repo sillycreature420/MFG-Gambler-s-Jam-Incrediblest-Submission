@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cee4ukib3fvib"]
+
+[ext_resource type="Script" uid="uid://5tugsplejl74" path="res://game/World/house_visual.gd" id="1_8bb4j"]
+[ext_resource type="Texture2D" uid="uid://d11n62xupy7rp" path="res://assets/art/house.png" id="1_nofxb"]
+[ext_resource type="Texture2D" uid="uid://bns2gevbemtf1" path="res://assets/art/house closed.png" id="2_agghy"]
+
+[sub_resource type="Curve" id="Curve_cobbr"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="HouseVisual" type="Node2D" unique_id=169011710]
+script = ExtResource("1_8bb4j")
+max_distance_till_fade = 500.0
+fade_curve = SubResource("Curve_cobbr")
+
+[node name="House" type="Sprite2D" parent="." unique_id=1581975807]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_nofxb")
+
+[node name="HouseClosed" type="Sprite2D" parent="." unique_id=1780988401]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_agghy")
+
+[node name="FadeOutPoint" type="Node2D" parent="." unique_id=1051969246]
+position = Vector2(22, 209)

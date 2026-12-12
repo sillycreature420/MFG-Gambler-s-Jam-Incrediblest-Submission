@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://iu8m8iax0mbq"]
 
 [ext_resource type="Script" uid="uid://cf8ko44tugurf" path="res://game/Items/grapple.gd" id="1_bbm3a"]
-[ext_resource type="Texture2D" uid="uid://bnjg5tovo4i4b" path="res://assets/art/hand_grab_grapple_claw.png" id="2_bbm3a"]
+[ext_resource type="Texture2D" uid="uid://wbctgpjttg7f" path="res://assets/art/hand grab.png" id="2_bbm3a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6qwhg"]
 size = Vector2(23, 13)

@@ -9,9 +9,10 @@ enum AVAILABLE_ITEMS{
 	}
 
 var item_pickup_sprite : Dictionary[AVAILABLE_ITEMS, CompressedTexture2D] = {
-	AVAILABLE_ITEMS.SPRINT_BOOTS : preload("uid://bcmbinmhkkyf7"),
-	AVAILABLE_ITEMS.SPRING_BOOTS : preload("uid://bcmbinmhkkyf7"),
-	AVAILABLE_ITEMS.GRAPPLING_HOOK : preload("uid://dtmasy4pibbbg")
+	AVAILABLE_ITEMS.SPRINT_BOOTS : preload("uid://brm71wjd1xphy"),
+	AVAILABLE_ITEMS.SPRING_BOOTS : preload("uid://bk3sb0l1cc83u"),
+	AVAILABLE_ITEMS.GRAPPLING_HOOK : preload("uid://bhyh6r2msfb3s"),
+	AVAILABLE_ITEMS.DRILL : preload("uid://b0qy5wj8t7j8p")
 }
 
 var items_obtained : Array[AVAILABLE_ITEMS]

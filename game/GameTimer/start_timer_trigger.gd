@@ -10,4 +10,5 @@ func _start_timer(body):
 	if body is PlayerCharacter:
 		TimerEventBus.restart_game_timer.emit()
 		set_deferred("monitoring", false)
-		
+		EffectSpawner._spawn_effect(EffectSpawner.explosion_effect, global_position + Vector2(0, -100), 0, Vector2(2,2))
+		EffectSpawner.world_map_tiles._set_zone(1)

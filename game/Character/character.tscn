@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbtay0o5oe6l3"]
 
 [ext_resource type="Script" uid="uid://yerynjaywg10" path="res://game/Character/character.gd" id="1_xx2iq"]
-[ext_resource type="Texture2D" uid="uid://by30e22teqmfy" path="res://assets/art/gameJamJim (Character Sprite).png" id="2_ctwmx"]
+[ext_resource type="Texture2D" uid="uid://bf8m2a7i7dgec" path="res://assets/art/playerCharacter/playerCharacter_V1.png" id="2_44luq"]
 [ext_resource type="Script" uid="uid://6orqqby6be15" path="res://game/Character/drill_item.gd" id="3_ctwmx"]
 [ext_resource type="Script" uid="uid://d0q47esu7gg61" path="res://game/audio/audio_player_container.gd" id="4_2varf"]
 
@@ -17,9 +17,9 @@ collision_layer = 2
 script = ExtResource("1_xx2iq")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=801762266]
-position = Vector2(3.4999995, -1.5)
+position = Vector2(6.9999995, -6.9999995)
 scale = Vector2(0.056796428, 0.04639463)
-texture = ExtResource("2_ctwmx")
+texture = ExtResource("2_44luq")
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1490680875]
 shape = SubResource("CapsuleShape2D_nwdj6")

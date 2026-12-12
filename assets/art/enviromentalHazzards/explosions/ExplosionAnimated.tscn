@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ttj1d1bujc0r"]
+
+[ext_resource type="Texture2D" uid="uid://bfuteq4ghd7eb" path="res://assets/art/enviromentalHazzards/explosions/enviromentalHazzards_explosion_v1.png" id="1_47jnl"]
+[ext_resource type="Texture2D" uid="uid://c0ju73t2y6pti" path="res://assets/art/enviromentalHazzards/explosions/enviromentalHazzards_explosion_v2.png" id="2_282rl"]
+[ext_resource type="Texture2D" uid="uid://y0ql5vh4y27c" path="res://assets/art/enviromentalHazzards/explosions/enviromentalHazzards_explosion_v3.png" id="3_w02x1"]
+[ext_resource type="Texture2D" uid="uid://byebqicefgo4j" path="res://assets/art/enviromentalHazzards/explosions/enviromentalHazzards_explosion_v4.png" id="4_naj1k"]
+[ext_resource type="Script" uid="uid://cg60xfxt7dn51" path="res://assets/art/enviromentalHazzards/explosions/AnimatedEffect.gd" id="5_mq5p0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ha8yi"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("1_47jnl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_282rl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_w02x1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_naj1k")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="ExplosionAnimated" type="AnimatedSprite2D" unique_id=4605138]
+position = Vector2(-3, -112)
+scale = Vector2(0.235, 0.235)
+sprite_frames = SubResource("SpriteFrames_ha8yi")
+frame = 3
+frame_progress = 1.0
+script = ExtResource("5_mq5p0")
