@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c0sp8a5co76mp"]
+
+[ext_resource type="Script" uid="uid://dogeyk7q3ijmv" path="res://game/World/blahazard.gd" id="1_c22a2"]
+[ext_resource type="Texture2D" uid="uid://o2mbfcae1i3w" path="res://assets/art/enviromentalHazzards/blahjaj/enviromentalHazzards_blahaj_v3.png" id="1_hrueb"]
+[ext_resource type="Texture2D" uid="uid://c11f5nwu23qwj" path="res://assets/art/enviromentalHazzards/blahjaj/enviromentalHazzards_blahaj_v2.png" id="2_c22a2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ha8yi"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("1_hrueb")
+}, {
+"duration": 4.0,
+"texture": ExtResource("2_c22a2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ha8yi"]
+radius = 117.12
+height = 645.38
+
+[node name="BlahajHazard" type="RigidBody2D" unique_id=1920707376]
+collision_mask = 7
+gravity_scale = 0.2
+contact_monitor = true
+max_contacts_reported = 30
+script = ExtResource("1_c22a2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1160726395]
+sprite_frames = SubResource("SpriteFrames_ha8yi")
+frame_progress = 0.3692943
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=667020512]
+position = Vector2(-0.9999962, -89)
+rotation = 0.58119464
+shape = SubResource("CapsuleShape2D_ha8yi")
