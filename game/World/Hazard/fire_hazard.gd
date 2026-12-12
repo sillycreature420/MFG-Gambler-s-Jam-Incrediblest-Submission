@@ -13,5 +13,5 @@ func _ready() -> void:
 func kill_player(body : Node2D):
 	
 	if body is PlayerCharacter:
-		TimerEventBus.game_restarted.emit()
+		TimerEventBus.player_died.emit()
 	

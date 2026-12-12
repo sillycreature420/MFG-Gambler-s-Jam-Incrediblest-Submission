@@ -32,15 +32,15 @@ func get_next_point() -> Vector2:
 	
 
 func _spawn_clown():
-	print("spawning clown")
+	#print("spawning clown")
 	var new_clown : ClownHazard = clown_instance.instantiate()
-	print(new_clown)
+	#print(new_clown)
 	new_clown.linear_velocity = launch_velocity
 	new_clown.angular_velocity = launch_angular_velocity
 	new_clown.lifetime = lifetime
 	
 	new_clown.position = get_next_point()
-	print(new_clown.position)
+	#print(new_clown.position)
 	add_child(new_clown)
 	
 	new_clown.apply_impulse(launch_velocity)

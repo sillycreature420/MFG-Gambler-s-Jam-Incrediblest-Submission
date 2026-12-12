@@ -11,3 +11,4 @@ signal timer_ended
 signal game_restarted
 ##Called when an item is added to the list
 signal item_obtained
+signal player_died

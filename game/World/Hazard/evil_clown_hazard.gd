@@ -11,7 +11,7 @@ func _ready() -> void:
 	
 	sprite_2d.texture = clown_pics.pick_random()
 	
-	area_2d.body_entered.connect(TimerEventBus.game_restarted.emit.unbind(1))
+	area_2d.body_entered.connect(TimerEventBus.player_died.emit.unbind(1))
 	TimerEventBus.game_restarted.connect(queue_free)
 	await get_tree().create_timer(lifetime).timeout
 	queue_free()

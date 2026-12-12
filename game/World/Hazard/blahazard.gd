@@ -14,7 +14,7 @@ func kill_player(body : Node2D):
 	print("body")
 	
 	if body is PlayerCharacter:
-		TimerEventBus.game_restarted.emit()
+		TimerEventBus.player_died.emit()
 	
 	else:
 		queue_free()

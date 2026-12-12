@@ -18,7 +18,7 @@ var restarted = false
 func _ready() -> void:
 	area_2d.body_entered.connect(on_grapple_grab)
 	TimerEventBus.timer_ended.connect(restart)
-	TimerEventBus.game_restarted.connect(restart)
+	TimerEventBus.player_died.connect(restart)
 
 func restart() -> void:
 	queue_free()

@@ -28,23 +28,26 @@ var gravity_enabled = true
 var can_move = true
 var can_grapple = true
 var can_jump = true
-
+var previous_velocity : Vector2
 const GRAVITY = 300
 const WALLJUMP_KICKBACK = 250
 
 func _ready() -> void:
-	TimerEventBus.timer_ended.connect(_on_timer_end)
+	TimerEventBus.player_died.connect(_on_timer_end)
 	TimerEventBus.game_restarted.connect(_on_restart)
 	ItemsObtained.player_character = self
 	
 
 func _on_timer_end():
 	set_physics_process(false)
+	EffectSpawner._spawn_effect(EffectSpawner.explosion_effect, global_position)
+	visible = false
 	velocity = Vector2.ZERO
 
 func _on_restart():
 	global_position = spawn_location
 	velocity = Vector2.ZERO
+	visible = true
 	using_grappling_hook = false
 	set_physics_process(true)
 
@@ -207,7 +210,7 @@ func _physics_process(delta: float) -> void:
 	if was_on_floor != is_on_floor():
 		coyote_time.start()
 	
-	
+	previous_velocity = velocity
 	
 	
 	

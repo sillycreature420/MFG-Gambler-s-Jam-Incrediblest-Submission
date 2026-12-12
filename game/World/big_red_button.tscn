@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cbugklqig5lqx"]
+
+[ext_resource type="Script" uid="uid://ba8mjkh7dxxiq" path="res://game/World/big_red_button.gd" id="1_knog2"]
+[ext_resource type="Texture2D" uid="uid://c28c22yktttop" path="res://assets/art/gradient.png" id="2_3bdqc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3bdqc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g7l4q"]
+size = Vector2(159, 2399)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ha8yi"]
+size = Vector2(99, 2411)
+
+[node name="BigRedButton" type="Node2D" unique_id=564941900]
+script = ExtResource("1_knog2")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=756095843]
+collision_mask = 3
+collision_priority = 2.0
+physics_material_override = SubResource("PhysicsMaterial_3bdqc")
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=401871378]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_g7l4q")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=281209870]
+scale = Vector2(0.04, 0.6)
+texture = ExtResource("2_3bdqc")
+
+[node name="PushArea" type="Area2D" parent="RigidBody2D" unique_id=1925506781]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/PushArea" unique_id=208307355]
+position = Vector2(-59.5, 2.5)
+shape = SubResource("RectangleShape2D_ha8yi")

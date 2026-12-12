@@ -12,7 +12,7 @@ func _ready() -> void:
 	TimerEventBus.begin_game_timer.connect(start_timer)
 	TimerEventBus.restart_game_timer.connect(restart)
 	TimerEventBus.item_obtained.connect(increase_max_time)
-	TimerEventBus.game_restarted.connect(on_game_restart)
+	TimerEventBus.player_died.connect(on_game_restart)
 
 func on_game_restart():
 	timer.stop()

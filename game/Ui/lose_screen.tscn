@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://crnc2cn4nldlk"]
 
 [ext_resource type="Script" uid="uid://df6gew70n6y81" path="res://game/Ui/lose_screen.gd" id="1_27ky0"]
+[ext_resource type="Texture2D" uid="uid://b56ye1oj0cakt" path="res://assets/art/gameOverScreen/gameOver_gameBoard.png" id="2_4rodt"]
+[ext_resource type="Texture2D" uid="uid://coy1tpv1k8dgp" path="res://assets/art/gameOverScreen/gameOver_overBoard.png" id="3_w5rn0"]
 
 [node name="LoseScreen" type="Control" unique_id=876193449]
 z_index = 10
@@ -12,37 +14,24 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_27ky0")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1047768018]
-z_index = -6
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
-color = Color(0.76862746, 0.03529412, 0, 0.54509807)
-
-[node name="OutOfTimeText" type="Label" parent="." unique_id=964869650]
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 40.0
-theme_override_font_sizes/font_size = 30
-text = "Ran Out of Time!!"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="RetryButton" type="Button" parent="." unique_id=1167370456]
 layout_mode = 0
-offset_left = 412.0
-offset_top = 263.0
-offset_right = 742.0
-offset_bottom = 323.0
-text = "Retry"
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1155.0
+offset_bottom = 651.0
+flat = true
 
-[node name="QuitButton" type="Button" parent="." unique_id=1767561277]
-layout_mode = 0
-offset_left = 520.0
-offset_top = 340.0
-offset_right = 633.0
-offset_bottom = 377.0
-text = "Quit"
+[node name="Node2D" type="Node2D" parent="." unique_id=499322717]
+
+[node name="GameOverGameBoard" type="Sprite2D" parent="Node2D" unique_id=1075994678]
+position = Vector2(551.39996, 266.4)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_4rodt")
+
+[node name="GameOverOverBoard" type="Sprite2D" parent="Node2D" unique_id=925029762]
+position = Vector2(587.39996, 289.39996)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_w5rn0")
 
 [connection signal="button_down" from="RetryButton" to="." method="retry_button_clicked"]
-[connection signal="button_down" from="QuitButton" to="." method="quit_button_clicked"]
