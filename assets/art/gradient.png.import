@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b41tbk3yrhud6"
-path="res://.godot/imported/brown_brick_tile_set.png-348c56a410541ff43d8b384e28560a97.ctex"
+uid="uid://c28c22yktttop"
+path="res://.godot/imported/gradient.png-2e39428670ea53dbde0f0e9194809863.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/brown_brick_tile_set.png"
-dest_files=["res://.godot/imported/brown_brick_tile_set.png-348c56a410541ff43d8b384e28560a97.ctex"]
+source_file="res://assets/art/gradient.png"
+dest_files=["res://.godot/imported/gradient.png-2e39428670ea53dbde0f0e9194809863.ctex"]
 
 [params]
 

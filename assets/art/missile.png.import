@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uwn5tvii3tm7"
-path="res://.godot/imported/zone4background.png-b4f69450a0d54cae0901c48a18b28bf6.ctex"
+uid="uid://bmpsufs1o8eif"
+path="res://.godot/imported/missile.png-629128bb2e313f3dd7851c66b6b032a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/zone4background.png"
-dest_files=["res://.godot/imported/zone4background.png-b4f69450a0d54cae0901c48a18b28bf6.ctex"]
+source_file="res://assets/art/missile.png"
+dest_files=["res://.godot/imported/missile.png-629128bb2e313f3dd7851c66b6b032a3.ctex"]
 
 [params]
 

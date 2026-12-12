@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://coc5q3l64umy4"
-path="res://.godot/imported/TempGroundTileset.png-d662e9dd4782192caab35c1360473de6.ctex"
+uid="uid://3c7q2xefjmv0"
+path="res://.godot/imported/enviromentalHazzards_fireball_v1.png-39e86f79414359daa7da112402779c0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/TempGroundTileset.png"
-dest_files=["res://.godot/imported/TempGroundTileset.png-d662e9dd4782192caab35c1360473de6.ctex"]
+source_file="res://assets/art/enviromentalHazzards/meteor/enviromentalHazzards_fireball_v1.png"
+dest_files=["res://.godot/imported/enviromentalHazzards_fireball_v1.png-39e86f79414359daa7da112402779c0c.ctex"]
 
 [params]
 

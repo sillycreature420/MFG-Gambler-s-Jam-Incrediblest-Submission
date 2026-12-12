@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bamyig8hf0u65"
-path="res://.godot/imported/GroundTile.png-1a4797ab5a2e6c46bc87ff384a05ab16.ctex"
+uid="uid://b2thx0mcomam5"
+path="res://.godot/imported/enviromentalHazzards_clown_v1.png-b876a8143965a4d36f0ed8afe471e777.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/GroundTile.png"
-dest_files=["res://.godot/imported/GroundTile.png-1a4797ab5a2e6c46bc87ff384a05ab16.ctex"]
+source_file="res://assets/art/enviromentalHazzards/clown/enviromentalHazzards_clown_v1.png"
+dest_files=["res://.godot/imported/enviromentalHazzards_clown_v1.png-b876a8143965a4d36f0ed8afe471e777.ctex"]
 
 [params]
 
