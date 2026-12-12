@@ -4,11 +4,15 @@ class_name Drill_Item
 var drill_active = false
 var is_drilling = false
 const DRILLING_SPEED_BUFFER: int = 2 # How much velocity is lost when drilling
+
 @onready var character : PlayerCharacter = get_parent()
 @onready var in_object_detector : Area2D = $InObjectDetector
 
 @onready var drill_left_cast: RayCast2D = $Casts/DrillLeftCast
 @onready var drill_right_cast: RayCast2D = $Casts/DrillRightCast
+
+@onready var drill_sprite: Sprite2D = $DrillSprite
+
 
 var drill_speed : float = 300
 var drill_kick_strength : float
@@ -65,6 +69,7 @@ func _physics_process(delta: float) -> void:
 			
 			move_player_towards_mouse(delta)
 			
+			
 			if check_rays_for_walls(casts):
 				return
 			if in_object_detector.has_overlapping_bodies():
@@ -79,7 +84,9 @@ func _physics_process(delta: float) -> void:
 	
 
 func move_player_towards_mouse(delta : float):
-	character.velocity = find_angle_vector_between_player_and_mouse() * drill_speed * delta * 100
+	var vector_angle : Vector2 = find_angle_vector_between_player_and_mouse()
+	character.velocity = vector_angle * drill_speed * delta * 100
+	drill_sprite.rotation = vector_angle.angle()
 	pass
 
 func find_angle_vector_between_player_and_mouse() -> Vector2:
@@ -94,6 +101,7 @@ func change_drilling_mode(mode: bool) -> void:
 	character.can_move = not mode
 	character.can_jump = not mode
 	character.can_grapple = not mode
+	drill_sprite.visible = mode
 	if mode:
 		
 		pass
