@@ -10,7 +10,7 @@ var fading : bool = false
 
 func _ready() -> void:
 	fading = true
-	print("fading true")
+	
 	
 
 func _process(delta: float) -> void:
@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 	var distance : float = get_distance_between_player_and_point()
 	var fade_value : float = fade_value_from_distance(distance)
 	set_fade_on_house_closed(fade_value)
-	print(fade_value)
+	
 
 func get_distance_between_player_and_point() -> float:
 	return ItemsObtained.player_character.global_position.distance_to(fade_out_point.global_position)

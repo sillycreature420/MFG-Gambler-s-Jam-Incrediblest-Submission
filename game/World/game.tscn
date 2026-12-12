@@ -24,6 +24,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_44luq"]
 size = Vector2(64, 2500)
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ha8yi"]
+normal = Vector2(0, 1)
+
 [node name="Game" type="Node2D" unique_id=1957412529]
 
 [node name="MapVisuals" type="Node2D" parent="." unique_id=1292436009]
@@ -128,6 +131,13 @@ shape = SubResource("RectangleShape2D_44luq")
 [node name="DeathFloor" parent="MapInteractables" unique_id=293138638 instance=ExtResource("5_xmh1u")]
 position = Vector2(0, 212)
 
+[node name="HeightLimit" type="StaticBody2D" parent="MapInteractables" unique_id=961600207]
+position = Vector2(10, -1654)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapInteractables/HeightLimit" unique_id=546721394]
+position = Vector2(13, 0)
+shape = SubResource("WorldBoundaryShape2D_ha8yi")
+
 [node name="GrapplingHookContainer" type="Node2D" parent="MapInteractables" unique_id=921538252]
 
 [node name="DanglySpriteCloud" parent="MapInteractables" unique_id=366285997 instance=ExtResource("6_4fg6t")]
@@ -170,7 +180,7 @@ position = Vector2(4347.0005, -336.99997)
 scale = Vector2(0.31, 0.31)
 
 [node name="BlahajHazard" parent="MapInteractables" unique_id=1920707376 instance=ExtResource("16_froyf")]
-position = Vector2(1312, -1843)
+position = Vector2(1253, -1203)
 gravity_scale = 0.4
 
 [node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_b37k0")]
