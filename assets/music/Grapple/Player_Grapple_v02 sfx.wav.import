@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bv6btog7wkd0t"
+path="res://.godot/imported/Player_Grapple_v02 sfx.wav-5efa82c9b40f069af4ef667bb45869a8.sample"
+
+[deps]
+
+source_file="res://assets/music/Grapple/Player_Grapple_v02 sfx.wav"
+dest_files=["res://.godot/imported/Player_Grapple_v02 sfx.wav-5efa82c9b40f069af4ef667bb45869a8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

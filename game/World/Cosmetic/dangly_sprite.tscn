@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://sluqcohbwncb"]
 
-[ext_resource type="Script" uid="uid://xim6g42bl6jq" path="res://game/World/dangly_sprite.gd" id="1_ofrib"]
+[ext_resource type="Script" uid="uid://xim6g42bl6jq" path="res://game/World/Cosmetic/dangly_sprite.gd" id="1_ofrib"]
 [ext_resource type="Texture2D" uid="uid://dl6pd8n8038js" path="res://assets/art/cloud.png" id="1_t7snj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ha8yi"]

@@ -1,4 +1,5 @@
 extends Node
+class_name AudioPlayer
 
 var jump_sound : AudioStreamWAV = preload("uid://bh1u8k5664nnx")
 #var walk_sound : AudioStreamWAV = preload("uid://brwi6vt8kewnn")
@@ -12,19 +13,35 @@ var walking_sounds : Array[AudioStreamWAV] = [
 	preload("uid://cst00u0feouna"),
 ]
 
-var walking_timer : Timer = Timer.new()
+var running_sounds : Array[AudioStreamWAV] = [
+	preload("uid://b1bd6hq0pa740"),
+	preload("uid://bn2qw0ytx7itw"),
+	preload("uid://drfa1ngthqi6q"),
+	preload("uid://b4d1acwwmtcd8"),
+	preload("uid://bq6qklilbclo5"),
+	preload("uid://dan0tydcsx740"),
+	preload("uid://863h5qvgb3bv"),
+	preload("uid://u5f7fsf4mobm"),
+]
 
+var walking_timer : Timer = Timer.new()
+var running_timer : Timer = Timer.new()
 func _ready() -> void:
-	PlayerEvents.jumped.connect(_play_sound.bind(jump_sound))
 	
+	PlayerEvents.jumped.connect(_play_sound.bind(jump_sound))
+	EffectSpawner.audio_player = self
 	walking_timer.wait_time = 0.5 #seconds
+	running_timer.wait_time = 0.25 #seconds
 	add_child(walking_timer)
+	add_child(running_timer)
 	walking_timer.start()
+	running_timer.start()
 	##When the timer times out, it will play a random sound from the walking list
 	walking_timer.timeout.connect(func(): 
 		if PlayerEvents.walking: _play_sound(walking_sounds.pick_random(), 1, -20)
-		elif PlayerEvents.running: _play_sound(walking_sounds.pick_random(), 2, -10)
 	)
+	running_timer.timeout.connect(func():
+		if PlayerEvents.running: _play_sound(running_sounds.pick_random(), 1, -10))
 
 
 func _play_sound(sound : AudioStreamWAV, speed : float = 1, volume : float = 0):

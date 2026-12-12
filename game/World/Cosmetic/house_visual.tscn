@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cee4ukib3fvib"]
 
-[ext_resource type="Script" uid="uid://5tugsplejl74" path="res://game/World/house_visual.gd" id="1_8bb4j"]
+[ext_resource type="Script" uid="uid://5tugsplejl74" path="res://game/World/Cosmetic/house_visual.gd" id="1_8bb4j"]
 [ext_resource type="Texture2D" uid="uid://d11n62xupy7rp" path="res://assets/art/house.png" id="1_nofxb"]
 [ext_resource type="Texture2D" uid="uid://bns2gevbemtf1" path="res://assets/art/house closed.png" id="2_agghy"]
 

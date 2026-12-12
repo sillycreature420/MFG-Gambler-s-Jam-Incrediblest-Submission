@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0sp8a5co76mp"]
 
-[ext_resource type="Script" uid="uid://dogeyk7q3ijmv" path="res://game/World/blahazard.gd" id="1_c22a2"]
+[ext_resource type="Script" uid="uid://dogeyk7q3ijmv" path="res://game/World/Hazard/blahazard.gd" id="1_c22a2"]
 [ext_resource type="Texture2D" uid="uid://o2mbfcae1i3w" path="res://assets/art/enviromentalHazzards/blahjaj/enviromentalHazzards_blahaj_v3.png" id="1_hrueb"]
 [ext_resource type="Texture2D" uid="uid://c11f5nwu23qwj" path="res://assets/art/enviromentalHazzards/blahjaj/enviromentalHazzards_blahaj_v2.png" id="2_c22a2"]
 

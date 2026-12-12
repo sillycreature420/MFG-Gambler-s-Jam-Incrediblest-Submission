@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chulcrgpj8p0f"]
 
-[ext_resource type="PackedScene" uid="uid://sluqcohbwncb" path="res://game/World/dangly_sprite.tscn" id="1_1u2xc"]
+[ext_resource type="PackedScene" uid="uid://sluqcohbwncb" path="res://game/World/Cosmetic/dangly_sprite.tscn" id="1_1u2xc"]
 [ext_resource type="Texture2D" uid="uid://rjgtdwtduj0i" path="res://assets/art/tree.png" id="2_vyrg4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1u2xc"]

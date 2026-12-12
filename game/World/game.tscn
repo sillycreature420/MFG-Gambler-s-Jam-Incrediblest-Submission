@@ -8,18 +8,19 @@
 [ext_resource type="Texture2D" uid="uid://chwhthnv6sx1t" path="res://assets/art/backgrounds/zone2.png" id="3_0t67s"]
 [ext_resource type="PackedScene" uid="uid://b0qpkuc8aim3k" path="res://game/World/level tilemap.tscn" id="3_roj5k"]
 [ext_resource type="Texture2D" uid="uid://c8pvbn7jtww1w" path="res://assets/art/backgrounds/background.png" id="4_0t67s"]
-[ext_resource type="PackedScene" uid="uid://cee4ukib3fvib" path="res://game/World/house_visual.tscn" id="4_4q87a"]
+[ext_resource type="PackedScene" uid="uid://cee4ukib3fvib" path="res://game/World/Cosmetic/house_visual.tscn" id="4_4q87a"]
 [ext_resource type="Texture2D" uid="uid://bcjnahkrerlua" path="res://assets/art/backgrounds/zone 3.png" id="4_gcpm3"]
 [ext_resource type="Script" uid="uid://dlo28bvmbdjyo" path="res://game/GameTimer/start_timer_trigger.gd" id="4_kwui5"]
 [ext_resource type="PackedScene" uid="uid://ghltksfprgr" path="res://game/GameTimer/game_timer.tscn" id="5_aywq8"]
-[ext_resource type="PackedScene" uid="uid://dp8b7sgwyoyuk" path="res://game/World/death_floor.tscn" id="5_xmh1u"]
-[ext_resource type="PackedScene" uid="uid://sluqcohbwncb" path="res://game/World/dangly_sprite.tscn" id="6_4fg6t"]
+[ext_resource type="PackedScene" uid="uid://dp8b7sgwyoyuk" path="res://game/World/Hazard/death_floor.tscn" id="5_xmh1u"]
+[ext_resource type="PackedScene" uid="uid://sluqcohbwncb" path="res://game/World/Cosmetic/dangly_sprite.tscn" id="6_4fg6t"]
 [ext_resource type="PackedScene" uid="uid://crnc2cn4nldlk" path="res://game/Ui/lose_screen.tscn" id="6_j3ow7"]
 [ext_resource type="Script" uid="uid://xdvqiy31y0sn" path="res://game/GameTimer/restart_button.gd" id="7_j3ow7"]
 [ext_resource type="TileSet" uid="uid://cg2egluenjd8m" path="res://game/World/world_tileset.tres" id="8_4q87a"]
-[ext_resource type="Script" uid="uid://dsi08u3yxhyw6" path="res://game/World/mood_setter.gd" id="8_gcpm3"]
-[ext_resource type="PackedScene" uid="uid://v3jqui27uxdi" path="res://game/World/fire_hazard.tscn" id="15_f8qip"]
-[ext_resource type="PackedScene" uid="uid://c0sp8a5co76mp" path="res://game/World/blahazard.tscn" id="16_froyf"]
+[ext_resource type="PackedScene" uid="uid://dbq5xsxddo41i" path="res://game/World/Hazard/clown_spawner.tscn" id="8_10rd0"]
+[ext_resource type="Script" uid="uid://dsi08u3yxhyw6" path="res://game/World/Cosmetic/mood_setter.gd" id="8_gcpm3"]
+[ext_resource type="PackedScene" uid="uid://v3jqui27uxdi" path="res://game/World/Hazard/fire_hazard.tscn" id="15_f8qip"]
+[ext_resource type="PackedScene" uid="uid://c0sp8a5co76mp" path="res://game/World/Hazard/blahazard.tscn" id="16_froyf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_44luq"]
 size = Vector2(64, 2500)
@@ -182,6 +183,22 @@ scale = Vector2(0.31, 0.31)
 [node name="BlahajHazard" parent="MapInteractables" unique_id=1920707376 instance=ExtResource("16_froyf")]
 position = Vector2(1253, -1203)
 gravity_scale = 0.4
+
+[node name="ClownSpawner" parent="." unique_id=1590386979 instance=ExtResource("8_10rd0")]
+position = Vector2(1432, 511)
+launch_velocity = Vector2(0, -625)
+launch_angular_velocity = 10.0
+lifetime = 2.0
+spawntime = 1.5
+spawn_points = Array[Vector2]([Vector2(0, 0), Vector2(-100, 0), Vector2(100, 0)])
+
+[node name="ClownSpawner2" parent="." unique_id=327371767 instance=ExtResource("8_10rd0")]
+position = Vector2(5369, 608)
+launch_velocity = Vector2(0, -775)
+launch_angular_velocity = 1.0
+lifetime = 3.0
+spawntime = 0.5
+spawn_points = Array[Vector2]([Vector2(0, 0), Vector2(-100, 0), Vector2(100, 0)])
 
 [node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_b37k0")]
 position = Vector2(1, -55)

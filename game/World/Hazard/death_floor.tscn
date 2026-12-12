@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dp8b7sgwyoyuk"]
 
-[ext_resource type="Script" uid="uid://dltovhxqd4uae" path="res://game/World/death_floor.gd" id="1_14wqf"]
+[ext_resource type="Script" uid="uid://dltovhxqd4uae" path="res://game/World/Hazard/death_floor.gd" id="1_14wqf"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nwdj6"]
 distance = -558.55

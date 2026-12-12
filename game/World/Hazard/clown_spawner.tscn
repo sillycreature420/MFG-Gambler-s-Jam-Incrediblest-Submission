@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dbq5xsxddo41i"]
+
+[ext_resource type="Script" uid="uid://cwwwbe73d4ea2" path="res://game/World/Hazard/clown_spawner.gd" id="1_el8xk"]
+
+[node name="ClownSpawner" type="Node2D" unique_id=1590386979]
+script = ExtResource("1_el8xk")
+spawn_points = Array[Vector2]([Vector2(0, 0)])
+
+[node name="ClownTimer" type="Timer" parent="." unique_id=912691388]
+autostart = true
