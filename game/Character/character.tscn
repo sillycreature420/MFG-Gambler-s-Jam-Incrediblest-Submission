@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cd436xsck11mm" path="res://assets/art/playerCharacter/PC_parts/pc_leg_L.png" id="7_vnfgj"]
 [ext_resource type="Texture2D" uid="uid://bja4knomfif8i" path="res://assets/art/playerCharacter/PC_parts/pc_leg_R.png" id="8_essp1"]
 [ext_resource type="Texture2D" uid="uid://b33tgcnvw4nbr" path="res://assets/art/playerCharacter/PC_parts/pc_hand.png" id="9_085ra"]
+[ext_resource type="Script" uid="uid://ct4itsufaouo8" path="res://game/Character/big_hand.gd" id="10_essp1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ha8yi"]
 animations = [{
@@ -38,6 +39,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_vnfgj"]
+radius = 29.2
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nwdj6"]
 radius = 12.0
 height = 64.0
@@ -63,7 +67,7 @@ offset = Vector2(-8.395548e-06, 193.988)
 position = Vector2(7.601204, 189.16696)
 scale = Vector2(1.0000002, 1.0000001)
 sprite_frames = SubResource("SpriteFrames_ha8yi")
-frame_progress = 0.88707596
+frame_progress = 0.9391496
 offset = Vector2(-5.004135e-13, -6.1035156e-05)
 
 [node name="PcBody" type="Sprite2D" parent="CharacterSprite" unique_id=550382789]
@@ -78,9 +82,20 @@ texture = ExtResource("7_vnfgj")
 position = Vector2(-88.033676, -43.108437)
 texture = ExtResource("8_essp1")
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterSprite" unique_id=312396345]
-position = Vector2(1.6791095e-05, -64.66265)
+[node name="BigHand" type="Sprite2D" parent="CharacterSprite" unique_id=312396345]
+position = Vector2(-235.29411, 36.585358)
 texture = ExtResource("9_085ra")
+offset = Vector2(235.29413, -101.24801)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="CharacterSprite/BigHand" unique_id=685423413]
+collision_layer = 4
+collision_mask = 0
+gravity_scale = 0.0
+freeze = true
+script = ExtResource("10_essp1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterSprite/BigHand/RigidBody2D" unique_id=852373042]
+shape = SubResource("CircleShape2D_vnfgj")
 
 [node name="Sprite2D2" type="Sprite2D" parent="CharacterSprite" unique_id=1756397658]
 position = Vector2(-88.03369, 0)

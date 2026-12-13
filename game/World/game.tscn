@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bbtay0o5oe6l3" path="res://game/Character/character.tscn" id="1_b37k0"]
 [ext_resource type="Texture2D" uid="uid://bwpsfh840m42u" path="res://assets/art/backgrounds/zone 1.png" id="2_1ktif"]
 [ext_resource type="PackedScene" uid="uid://bc5iyec3j1xqk" path="res://game/Items/item_pickup.tscn" id="2_kwui5"]
+[ext_resource type="Texture2D" uid="uid://jvn0wcw3s5f5" path="res://assets/art/backgrounds/CardBoard_Texture/CardBoard_2.png" id="2_mddqd"]
 [ext_resource type="Texture2D" uid="uid://chwhthnv6sx1t" path="res://assets/art/backgrounds/zone2.png" id="3_0t67s"]
 [ext_resource type="PackedScene" uid="uid://b0qpkuc8aim3k" path="res://game/World/level tilemap.tscn" id="3_roj5k"]
 [ext_resource type="Texture2D" uid="uid://c8pvbn7jtww1w" path="res://assets/art/backgrounds/background.png" id="4_0t67s"]
@@ -20,6 +21,7 @@
 [ext_resource type="TileSet" uid="uid://cg2egluenjd8m" path="res://game/World/world_tileset.tres" id="8_4q87a"]
 [ext_resource type="PackedScene" uid="uid://dbq5xsxddo41i" path="res://game/World/Hazard/clown_spawner.tscn" id="8_10rd0"]
 [ext_resource type="Script" uid="uid://dsi08u3yxhyw6" path="res://game/World/Cosmetic/mood_setter.gd" id="8_gcpm3"]
+[ext_resource type="Script" uid="uid://bjwpqx3hosjcn" path="res://game/World/Cosmetic/big_hand_trigger.gd" id="9_4fkes"]
 [ext_resource type="PackedScene" uid="uid://v3jqui27uxdi" path="res://game/World/Hazard/fire_hazard.tscn" id="15_f8qip"]
 [ext_resource type="PackedScene" uid="uid://c0sp8a5co76mp" path="res://game/World/Hazard/blahazard.tscn" id="16_froyf"]
 [ext_resource type="PackedScene" uid="uid://du501jt7sh6dy" path="res://game/World/Hazard/evil_clown_hazard.tscn" id="18_ava11"]
@@ -27,6 +29,9 @@
 [ext_resource type="PackedScene" uid="uid://dv5dnho7e71g8" path="res://game/Ui/WinScreen.tscn" id="24_q37o4"]
 [ext_resource type="PackedScene" uid="uid://chulcrgpj8p0f" path="res://game/World/Cosmetic/dangly_sprite_tree.tscn" id="25_g142j"]
 [ext_resource type="PackedScene" uid="uid://cg8ayaiv8bxdk" path="res://game/Ui/scripted_tutorial_cutscene.tscn" id="26_1dj0l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ha8yi"]
+size = Vector2(60, 2500)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_44luq"]
 size = Vector2(64, 2500)
@@ -38,6 +43,14 @@ normal = Vector2(0, 1)
 
 [node name="MapVisuals" type="Node2D" parent="." unique_id=1292436009]
 script = ExtResource("1_6tr6w")
+
+[node name="Cardboard backdrop" type="TextureRect" parent="MapVisuals" unique_id=424670756]
+offset_left = -4226.0
+offset_top = -5721.0
+offset_right = 24066.0
+offset_bottom = 3864.0
+texture = ExtResource("2_mddqd")
+stretch_mode = 1
 
 [node name="Zone1" type="Sprite2D" parent="MapVisuals" unique_id=1211547216]
 position = Vector2(1301, -656)
@@ -131,14 +144,17 @@ scroll_active = false
 [node name="House" parent="MapVisuals" unique_id=1581975807 instance=ExtResource("4_4q87a")]
 position = Vector2(48, -225)
 
-[node name="Cardboard backdrop" type="TextureRect" parent="MapVisuals" unique_id=424670756]
-offset_left = -4226.0
-offset_top = -5721.0
-offset_right = 24066.0
-offset_bottom = 3864.0
-
 [node name="MapInteractables" type="Node2D" parent="." unique_id=362470427]
 script = ExtResource("1_awbs8")
+
+[node name="BigHandTrigger" type="Area2D" parent="MapInteractables" unique_id=878651477]
+position = Vector2(15642, -412)
+collision_mask = 2
+script = ExtResource("9_4fkes")
+extended_position = Vector2(500, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapInteractables/BigHandTrigger" unique_id=888712930]
+shape = SubResource("RectangleShape2D_ha8yi")
 
 [node name="BigRedButton" parent="MapInteractables" unique_id=564941900 instance=ExtResource("22_g7l4q")]
 position = Vector2(17191, -317)
@@ -309,7 +325,7 @@ spawn_timing_offset = 1.0
 clown_instance = ExtResource("16_froyf")
 
 [node name="Character" parent="." unique_id=1458229139 instance=ExtResource("1_b37k0")]
-position = Vector2(1, -55)
+position = Vector2(48, -46)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1292064763]
 

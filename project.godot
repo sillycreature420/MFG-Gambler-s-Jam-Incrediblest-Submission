@@ -91,3 +91,4 @@ Drill={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+renderer/bg_color=Color(0.28600845, 0.43342626, 0.60798806, 1)

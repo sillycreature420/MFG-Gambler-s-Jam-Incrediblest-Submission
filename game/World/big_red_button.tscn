@@ -16,23 +16,25 @@ size = Vector2(238, 467)
 script = ExtResource("1_knog2")
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=756095843]
-collision_mask = 2
+position = Vector2(-78, 8)
+collision_mask = 6
 collision_priority = 2.0
 physics_material_override = SubResource("PhysicsMaterial_3bdqc")
 gravity_scale = 0.0
-lock_rotation = true
 contact_monitor = true
-max_contacts_reported = 32
+max_contacts_reported = 128
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=401871378]
-position = Vector2(-91.25, -12)
+position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_g7l4q")
 
 [node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=281209870]
+position = Vector2(56, 5)
 texture = ExtResource("2_oh3bt")
 
 [node name="PushArea" type="Area2D" parent="RigidBody2D" unique_id=1925506781]
-collision_mask = 2
+position = Vector2(50, 14)
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/PushArea" unique_id=208307355]
 position = Vector2(-131, -14.5)

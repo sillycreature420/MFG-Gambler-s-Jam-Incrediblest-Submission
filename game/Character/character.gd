@@ -18,6 +18,8 @@ class_name PlayerCharacter
 @onready var walljump_left_cast: RayCast2D = $WalljumpLeftCast
 
 @onready var collision_shape: CollisionShape2D = $CollisionShape
+@onready var big_hand: Sprite2D = $CharacterSprite/BigHand
+@onready var big_hand_collision: RigidBody2D = $CharacterSprite/BigHand/RigidBody2D
 
 
 @onready var spawn_location : Vector2 = global_position
