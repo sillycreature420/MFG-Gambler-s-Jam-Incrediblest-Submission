@@ -7,11 +7,27 @@
 [ext_resource type="VideoStream" uid="uid://0xktwf7lkhbf" path="res://assets/art/cutScene/cutScene Lower.ogv" id="5_54284"]
 [ext_resource type="Texture2D" uid="uid://bf8arexylaf71" path="res://assets/art/general military man/generalMilitantMan_phone.png" id="6_o1jln"]
 [ext_resource type="Script" uid="uid://b8iuphb3p5ras" path="res://game/Ui/phone_wiggle.gd" id="7_7o5xx"]
+[ext_resource type="Shader" uid="uid://8jhs2rpowops" path="res://game/Ui/scripted_tutorial_cutscene.gdshader" id="8_7o5xx"]
 
 [sub_resource type="Curve" id="Curve_d8651"]
 _limits = [100.0, 160.0, 0.0, 1.0]
 _data = [Vector2(0, 130.78261), 0.0, 0.0, 0, 0, Vector2(0.15282393, 160), 0.0, 0.0, 0, 0, Vector2(0.25581396, 130.26086), 0.0, 0.0, 0, 0, Vector2(0.38870433, 100), 0.0, 0.0, 0, 0, Vector2(0.4883721, 130.78261), 0.0, 0.0, 0, 0, Vector2(1, 130.78261), 0.0, 0.0, 0, 0]
 point_count = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ha8yi"]
+shader = ExtResource("8_7o5xx")
+shader_parameter/curvature = 0.12
+shader_parameter/scanline_strength = 0.35
+shader_parameter/scanline_count = 360.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/mask_strength = 0.2
+shader_parameter/mask_size = 3.0
+shader_parameter/chroma_offset = 1.0
+shader_parameter/vignette_strength = 0.6
+shader_parameter/brightness = 1.15
+shader_parameter/flicker = 0.02
+shader_parameter/noise_amount = 0.03
+shader_parameter/border_color = Color(0, 0, 0, 1)
 
 [node name="ScriptedTutorialCutscene" type="Control" unique_id=190425714]
 layout_mode = 3
@@ -78,3 +94,10 @@ layout_mode = 0
 offset_right = 1150.0
 offset_bottom = 649.0
 flat = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1308099895]
+material = SubResource("ShaderMaterial_ha8yi")
+layout_mode = 0
+offset_right = 1167.0
+offset_bottom = 647.0
+mouse_filter = 2
