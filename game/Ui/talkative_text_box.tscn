@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://xi85r1o40b34"]
+
+[ext_resource type="Theme" uid="uid://dd4odraniu27m" path="res://game/Ui/credit theme.tres" id="1_5e8iy"]
+[ext_resource type="Script" uid="uid://ddk6bk7v6pbkq" path="res://game/Ui/talkative_textbox.gd" id="2_2otpf"]
+
+[node name="TalkativeTextBox" type="RichTextLabel" unique_id=1083763690]
+offset_left = 596.0
+offset_top = 50.0
+offset_right = 1126.0
+offset_bottom = 146.0
+theme = ExtResource("1_5e8iy")
+script = ExtResource("2_2otpf")

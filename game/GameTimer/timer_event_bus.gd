@@ -1,6 +1,7 @@
 extends Node
 class_name TimerEventBusClass
 
+signal start_game
 ##Call to begin the game timer
 signal begin_game_timer
 ##Call to restart the game timer
@@ -12,3 +13,5 @@ signal game_restarted
 ##Called when an item is added to the list
 signal item_obtained
 signal player_died
+
+signal player_won

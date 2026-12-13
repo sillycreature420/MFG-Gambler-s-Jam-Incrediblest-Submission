@@ -1,0 +1,42 @@
+extends Control
+
+@onready var talkative_text_box: TalkativeText = $TalkativeTextBox
+@onready var military_man: Sprite2D = $MilitaryMan
+@onready var button: Button = $Button
+
+
+const GENERAL_MILITANT_MAN_V_1 = preload("uid://bgbxvv0xbtq0r")
+const GENERAL_MILITANT_MAN_V_3 = preload("uid://cssbji4cci5d7")
+const GENERAL_MILITANT_MAN_V_2 = preload("uid://cbol84eycmegr")
+
+
+var stage_counter : int = 0
+
+func _ready() -> void:
+	button.pressed.connect(progress_scene)
+	pass # Replace with function body.
+
+
+func progress_scene():
+	talkative_text_box.stop_sentence()
+	await get_tree().create_timer(0.2).timeout
+	print("Stage:" + str(stage_counter))
+	
+	match stage_counter:
+		0: stage_0()
+		1: stage_1()
+		2: stage_2()
+	stage_counter += 1
+
+func stage_0():
+	talkative_text_box._start_sentence("we need you")
+	military_man.texture = GENERAL_MILITANT_MAN_V_3
+	pass
+
+func stage_1():
+	talkative_text_box._start_sentence("to press a button, my hands too small")
+	military_man.texture = GENERAL_MILITANT_MAN_V_2
+
+func stage_2():
+	TimerEventBus.start_game.emit()
+	queue_free()

@@ -13,6 +13,7 @@ func _ready() -> void:
 	TimerEventBus.restart_game_timer.connect(restart)
 	TimerEventBus.item_obtained.connect(increase_max_time)
 	TimerEventBus.player_died.connect(on_game_restart)
+	TimerEventBus.player_won.connect(on_game_restart)
 	timer_text.add_theme_font_size_override("normal_font_size", 10)
 
 func on_game_restart():

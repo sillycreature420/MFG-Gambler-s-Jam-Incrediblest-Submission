@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://dd4odraniu27m"]
+
+[ext_resource type="FontFile" uid="uid://bvdsmcnl28tos" path="res://assets/fonts/Grinched 2.0/Grinched 2.0 DEMO.otf" id="1_8hacm"]
+
+[resource]
+RichTextLabel/font_sizes/normal_font_size = 34
+RichTextLabel/fonts/normal_font = ExtResource("1_8hacm")

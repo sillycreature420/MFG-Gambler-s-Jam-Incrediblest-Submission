@@ -24,10 +24,10 @@ class_name PlayerCharacter
 
 var acceleration
 var using_grappling_hook : bool = false
-var gravity_enabled = true
-var can_move = true
-var can_grapple = true
-var can_jump = true
+var gravity_enabled = false
+var can_move = false
+var can_grapple = false
+var can_jump = false
 var previous_velocity : Vector2
 const GRAVITY = 300
 const WALLJUMP_KICKBACK = 250
@@ -36,7 +36,13 @@ func _ready() -> void:
 	TimerEventBus.player_died.connect(_on_timer_end)
 	TimerEventBus.game_restarted.connect(_on_restart)
 	ItemsObtained.player_character = self
-	
+	TimerEventBus.start_game.connect(start_game)
+
+func start_game():
+	gravity_enabled = true
+	can_move = true
+	can_grapple = true
+	can_jump = true
 
 func _on_timer_end():
 	set_physics_process(false)

@@ -12,7 +12,16 @@ extends Node2D
 @export var uprightness_strength = 1
 func _ready() -> void:
 	push_area.body_entered.connect(_on_body_push)
+	TimerEventBus.game_restarted.connect(_reset_position)
+
+
+func _reset_position():
+	end.rotation_degrees = 0
+	end.linear_velocity = Vector2.ZERO
+	end.angular_velocity = 0
 	
+	pass
+
 func _physics_process(delta: float) -> void:
 	queue_redraw()
 	

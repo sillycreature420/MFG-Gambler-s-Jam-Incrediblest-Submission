@@ -1,10 +1,42 @@
 [gd_scene format=3 uid="uid://bbtay0o5oe6l3"]
 
 [ext_resource type="Script" uid="uid://yerynjaywg10" path="res://game/Character/character.gd" id="1_xx2iq"]
-[ext_resource type="Texture2D" uid="uid://bf8m2a7i7dgec" path="res://assets/art/playerCharacter/playerCharacter_V1.png" id="2_44luq"]
+[ext_resource type="Texture2D" uid="uid://bvlc7qfpw7wfo" path="res://assets/art/playerCharacter/PC_parts/pc_head.png" id="2_j7eus"]
 [ext_resource type="Script" uid="uid://6orqqby6be15" path="res://game/Character/drill_item.gd" id="3_ctwmx"]
+[ext_resource type="Texture2D" uid="uid://diocrhhu8mlm7" path="res://assets/art/playerCharacter/PC_parts/pc_eyes_norm.png" id="3_osurj"]
 [ext_resource type="Script" uid="uid://d0q47esu7gg61" path="res://game/audio/audio_player_container.gd" id="4_2varf"]
+[ext_resource type="Texture2D" uid="uid://3bs8j1cbbqqa" path="res://assets/art/playerCharacter/PC_parts/pc_eyes_close.png" id="4_21liq"]
 [ext_resource type="Texture2D" uid="uid://b0qy5wj8t7j8p" path="res://assets/art/drill icon.png" id="4_fph6d"]
+[ext_resource type="Texture2D" uid="uid://dy51nrufu3os7" path="res://assets/art/playerCharacter/PC_parts/pc_eyes_shock.png" id="5_vnfgj"]
+[ext_resource type="Texture2D" uid="uid://bm63tc7j8j2oa" path="res://assets/art/playerCharacter/PC_parts/pc_body.png" id="6_essp1"]
+[ext_resource type="Texture2D" uid="uid://cd436xsck11mm" path="res://assets/art/playerCharacter/PC_parts/pc_leg_L.png" id="7_vnfgj"]
+[ext_resource type="Texture2D" uid="uid://bja4knomfif8i" path="res://assets/art/playerCharacter/PC_parts/pc_leg_R.png" id="8_essp1"]
+[ext_resource type="Texture2D" uid="uid://b33tgcnvw4nbr" path="res://assets/art/playerCharacter/PC_parts/pc_hand.png" id="9_085ra"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ha8yi"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": ExtResource("3_osurj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_21liq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": ExtResource("5_vnfgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_21liq")
+}],
+"loop": 1,
+"name": &"panic",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nwdj6"]
 radius = 12.0
@@ -17,10 +49,44 @@ height = 64.0
 collision_layer = 2
 script = ExtResource("1_xx2iq")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=801762266]
-position = Vector2(6.9999995, -6.9999995)
-scale = Vector2(0.056796428, 0.04639463)
-texture = ExtResource("2_44luq")
+[node name="CharacterSprite" type="Node2D" parent="." unique_id=642198690]
+position = Vector2(11, 5)
+scale = Vector2(0.102, 0.082)
+
+[node name="PcHead" type="Sprite2D" parent="CharacterSprite" unique_id=1125421418]
+position = Vector2(-105.64042, -323.3133)
+scale = Vector2(0.9999999, 0.9999998)
+texture = ExtResource("2_j7eus")
+offset = Vector2(-8.395548e-06, 193.988)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterSprite/PcHead" unique_id=1798014689]
+position = Vector2(7.601204, 189.16696)
+scale = Vector2(1.0000002, 1.0000001)
+sprite_frames = SubResource("SpriteFrames_ha8yi")
+frame_progress = 0.19813474
+offset = Vector2(-5.004135e-13, -6.1035156e-05)
+
+[node name="PcBody" type="Sprite2D" parent="CharacterSprite" unique_id=550382789]
+position = Vector2(-88.03369, -107.7711)
+texture = ExtResource("6_essp1")
+
+[node name="LegL" type="Sprite2D" parent="CharacterSprite" unique_id=1835669422]
+position = Vector2(-88.033676, -43.108437)
+texture = ExtResource("7_vnfgj")
+
+[node name="LegR" type="Sprite2D" parent="CharacterSprite" unique_id=2002013006]
+position = Vector2(-88.033676, -43.108437)
+texture = ExtResource("8_essp1")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterSprite" unique_id=312396345]
+position = Vector2(1.6791095e-05, -64.66265)
+texture = ExtResource("9_085ra")
+
+[node name="Sprite2D2" type="Sprite2D" parent="CharacterSprite" unique_id=1756397658]
+position = Vector2(-88.03369, 0)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("9_085ra")
+flip_h = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1490680875]
 shape = SubResource("CapsuleShape2D_nwdj6")

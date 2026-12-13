@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cg8ayaiv8bxdk"]
+
+[ext_resource type="Texture2D" uid="uid://bgbxvv0xbtq0r" path="res://assets/art/general military man/generalMilitantMan_v1.png" id="1_3rudu"]
+[ext_resource type="Script" uid="uid://dbnuoanev14ll" path="res://game/Ui/scripted_tutorial_cutscene.gd" id="1_yp6pw"]
+[ext_resource type="PackedScene" uid="uid://xi85r1o40b34" path="res://game/Ui/talkative_text_box.tscn" id="2_5q0o4"]
+
+[node name="ScriptedTutorialCutscene" type="Control" unique_id=190425714]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yp6pw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1203228669]
+layout_mode = 0
+offset_right = 1150.0
+offset_bottom = 649.0
+color = Color(0.13682577, 0.13682574, 0.13682571, 1)
+
+[node name="MilitaryMan" type="Sprite2D" parent="." unique_id=985684930]
+position = Vector2(326, 294)
+scale = Vector2(0.69, 0.69)
+texture = ExtResource("1_3rudu")
+
+[node name="TalkativeTextBox" parent="." unique_id=1083763690 instance=ExtResource("2_5q0o4")]
+layout_mode = 0
+offset_left = 742.0
+offset_top = 135.0
+offset_right = 1042.0
+offset_bottom = 231.0
+text = "aaaaaaa"
+scroll_active = false
+
+[node name="Button" type="Button" parent="." unique_id=527145043]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 650.0
+flat = true

@@ -24,6 +24,7 @@ func _physics_process(delta: float) -> void:
 		#rigid_body_2d.freeze = true
 		pressed = true
 		print("Wow it is like totally pressed")
+		TimerEventBus.player_won.emit()
 	pass
 
 func _push(body : Node2D):

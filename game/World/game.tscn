@@ -23,6 +23,9 @@
 [ext_resource type="PackedScene" uid="uid://c0sp8a5co76mp" path="res://game/World/Hazard/blahazard.tscn" id="16_froyf"]
 [ext_resource type="PackedScene" uid="uid://du501jt7sh6dy" path="res://game/World/Hazard/evil_clown_hazard.tscn" id="18_ava11"]
 [ext_resource type="PackedScene" uid="uid://cbugklqig5lqx" path="res://game/World/big_red_button.tscn" id="22_g7l4q"]
+[ext_resource type="PackedScene" uid="uid://dv5dnho7e71g8" path="res://game/Ui/WinScreen.tscn" id="24_q37o4"]
+[ext_resource type="PackedScene" uid="uid://chulcrgpj8p0f" path="res://game/World/Cosmetic/dangly_sprite_tree.tscn" id="25_g142j"]
+[ext_resource type="PackedScene" uid="uid://cg8ayaiv8bxdk" path="res://game/Ui/scripted_tutorial_cutscene.tscn" id="26_1dj0l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_44luq"]
 size = Vector2(64, 2500)
@@ -182,10 +185,47 @@ position = Vector2(4075, -1167)
 show_connection = true
 self_aligning = true
 
+[node name="DanglySpriteCloud8" parent="MapInteractables" unique_id=1259882931 instance=ExtResource("6_4fg6t")]
+position = Vector2(5672, -1071)
+show_connection = true
+self_aligning = true
+
+[node name="DanglySpriteCloud9" parent="MapInteractables" unique_id=938959393 instance=ExtResource("6_4fg6t")]
+position = Vector2(6971, -1000)
+show_connection = true
+self_aligning = true
+
+[node name="DanglySpriteCloud10" parent="MapInteractables" unique_id=1681218962 instance=ExtResource("6_4fg6t")]
+position = Vector2(7709, -1040)
+show_connection = true
+self_aligning = true
+
+[node name="DanglySpriteCloud11" parent="MapInteractables" unique_id=1970620822 instance=ExtResource("6_4fg6t")]
+position = Vector2(8043, -949)
+show_connection = true
+self_aligning = true
+
+[node name="DanglySpriteCloud12" parent="MapInteractables" unique_id=1567661642 instance=ExtResource("6_4fg6t")]
+position = Vector2(7361, -924)
+show_connection = true
+self_aligning = true
+
 [node name="FireHazard" parent="MapInteractables" unique_id=1626232072 instance=ExtResource("15_f8qip")]
 position = Vector2(9025.001, -763.99994)
 rotation = 3.1415927
 scale = Vector2(0.31, 0.31)
+
+[node name="DanglySprite" parent="MapInteractables" unique_id=532081564 instance=ExtResource("25_g142j")]
+position = Vector2(1014, -20)
+
+[node name="DanglySprite4" parent="MapInteractables" unique_id=2047327042 instance=ExtResource("25_g142j")]
+position = Vector2(3175, -20)
+
+[node name="DanglySprite2" parent="MapInteractables" unique_id=1431630009 instance=ExtResource("25_g142j")]
+position = Vector2(881, -20)
+
+[node name="DanglySprite3" parent="MapInteractables" unique_id=1173912562 instance=ExtResource("25_g142j")]
+position = Vector2(718, -20)
 
 [node name="ClownSpawner" parent="." unique_id=1590386979 instance=ExtResource("8_10rd0")]
 position = Vector2(1432, 511)
@@ -247,3 +287,8 @@ offset_bottom = 8.0
 grow_horizontal = 0
 text = "explode yourself"
 script = ExtResource("7_j3ow7")
+
+[node name="WinScreen" parent="CanvasLayer" unique_id=38540069 instance=ExtResource("24_q37o4")]
+visible = false
+
+[node name="ScriptedTutorialCutscene" parent="CanvasLayer" unique_id=190425714 instance=ExtResource("26_1dj0l")]

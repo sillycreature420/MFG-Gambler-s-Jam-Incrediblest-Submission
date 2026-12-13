@@ -45,7 +45,7 @@ func _ready() -> void:
 		if PlayerEvents.running: _play_sound(running_sounds.pick_random(), 1, -10))
 
 
-func _play_music(sound : AudioStreamWAV):
+func _play_music(sound : AudioStreamWAV, fade_time : float = 0.1):
 	
 	if !music_player.playing:
 		music_player.stream = sound
@@ -54,12 +54,12 @@ func _play_music(sound : AudioStreamWAV):
 		
 		
 		var new_tween : Tween = music_player.create_tween()
-		new_tween.tween_property(music_player, "volume_db", -20, 1)
-		await get_tree().create_timer(1).timeout
+		new_tween.tween_property(music_player, "volume_db", -20, fade_time)
+		await get_tree().create_timer(fade_time).timeout
 		music_player.stop()
 		music_player.stream = sound
 		music_player.play()
-		new_tween.tween_property(music_player, "volume_db", 0, 1)
+		new_tween.tween_property(music_player, "volume_db", 0, fade_time)
 		
 		
 	pass
