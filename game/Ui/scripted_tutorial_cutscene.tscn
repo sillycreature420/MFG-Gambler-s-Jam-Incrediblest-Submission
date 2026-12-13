@@ -86,7 +86,7 @@ offset_top = 80.0
 offset_right = 959.0
 offset_bottom = 560.0
 stream = ExtResource("5_54284")
-speed_scale = 0.8
+speed_scale = 0.5
 buffering_msec = 1000
 
 [node name="Button" type="Button" parent="." unique_id=329778426]
