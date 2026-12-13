@@ -24,6 +24,7 @@ var running_sounds : Array[AudioStreamWAV] = [
 	preload("uid://863h5qvgb3bv"),
 	preload("uid://u5f7fsf4mobm"),
 ]
+const HOUSE_THEME_COMPRESSED = preload("uid://dmt1y16v3wf5j")
 
 var walking_timer : Timer = Timer.new()
 var running_timer : Timer = Timer.new()
@@ -31,21 +32,27 @@ func _ready() -> void:
 	
 	PlayerEvents.jumped.connect(_play_sound.bind(jump_sound))
 	EffectSpawner.audio_player = self
+	TimerEventBus.game_restarted.connect(_play_music.bind(HOUSE_THEME_COMPRESSED))
 	walking_timer.wait_time = 0.5 #seconds
 	running_timer.wait_time = 0.25 #seconds
 	add_child(walking_timer)
 	add_child(running_timer)
 	walking_timer.start()
 	running_timer.start()
+	
+	_play_music(HOUSE_THEME_COMPRESSED)
+	
 	##When the timer times out, it will play a random sound from the walking list
 	walking_timer.timeout.connect(func(): 
 		if PlayerEvents.walking: _play_sound(walking_sounds.pick_random(), 1, -20)
 	)
 	running_timer.timeout.connect(func():
 		if PlayerEvents.running: _play_sound(running_sounds.pick_random(), 1, -10))
+	
+	
 
 
-func _play_music(sound : AudioStreamWAV, fade_time : float = 0.1):
+func _play_music(sound : AudioStreamMP3, fade_time : float = 0.1):
 	
 	if !music_player.playing:
 		music_player.stream = sound
@@ -55,7 +62,9 @@ func _play_music(sound : AudioStreamWAV, fade_time : float = 0.1):
 		
 		var new_tween : Tween = music_player.create_tween()
 		new_tween.tween_property(music_player, "volume_db", -20, fade_time)
-		await get_tree().create_timer(fade_time).timeout
+		await get_tree().create_timer(fade_time + 0.1).timeout
+		new_tween.stop()
+		new_tween = music_player.create_tween()
 		music_player.stop()
 		music_player.stream = sound
 		music_player.play()

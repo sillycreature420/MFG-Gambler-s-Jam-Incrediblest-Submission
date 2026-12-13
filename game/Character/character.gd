@@ -21,6 +21,7 @@ class_name PlayerCharacter
 @onready var big_hand: Sprite2D = $CharacterSprite/BigHand
 @onready var big_hand_collision: RigidBody2D = $CharacterSprite/BigHand/RigidBody2D
 
+@onready var face_animated: AnimatedSprite2D = $CharacterSprite/PcHead/AnimatedSprite2D
 
 @onready var spawn_location : Vector2 = global_position
 
@@ -40,6 +41,10 @@ func _ready() -> void:
 	ItemsObtained.player_character = self
 	TimerEventBus.start_game.connect(start_game)
 	TimerEventBus.player_won.connect(_on_timer_end)
+	TimerEventBus.less_than_10_seconds.connect(panic_animation)
+
+func panic_animation():
+	face_animated.play("panic")
 
 func start_game():
 	gravity_enabled = true
@@ -59,6 +64,7 @@ func _on_restart():
 	visible = true
 	using_grappling_hook = false
 	set_physics_process(true)
+	face_animated.play("default")
 
 func get_character_gravity() -> Vector2:
 	if not gravity_enabled:

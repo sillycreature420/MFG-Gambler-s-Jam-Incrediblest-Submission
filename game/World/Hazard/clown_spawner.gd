@@ -17,6 +17,7 @@ func _ready() -> void:
 	clown_timer.timeout.connect(_spawn_clown)
 	TimerEventBus.game_restarted.connect(restart)
 	clown_timer.wait_time = spawntime
+	_spawn_clown()
 	restart()
 	
 

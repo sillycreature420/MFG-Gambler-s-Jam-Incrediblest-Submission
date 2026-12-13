@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://cg8ayaiv8bxdk"]
 
 [ext_resource type="Texture2D" uid="uid://bgbxvv0xbtq0r" path="res://assets/art/general military man/generalMilitantMan_v1.png" id="1_3rudu"]
-[ext_resource type="Script" uid="uid://dbnuoanev14ll" path="res://game/Ui/scripted_tutorial_cutscene.gd" id="1_yp6pw"]
+[ext_resource type="Script" uid="uid://y0b00ik0bd71" path="res://game/Ui/scripted_tutorial_cutscene_video_player.gd" id="1_54284"]
 [ext_resource type="PackedScene" uid="uid://xi85r1o40b34" path="res://game/Ui/talkative_text_box.tscn" id="2_5q0o4"]
 [ext_resource type="Theme" uid="uid://b4v32kj718dpj" path="res://game/Ui/timer_theme.tres" id="4_yp6pw"]
+[ext_resource type="VideoStream" uid="uid://cgajnilfj84mt" path="res://assets/art/cutScene/cutScene_final.ogv" id="5_bmyup"]
 
 [node name="ScriptedTutorialCutscene" type="Control" unique_id=190425714]
 layout_mode = 3
@@ -12,7 +13,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_yp6pw")
+script = ExtResource("1_54284")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1203228669]
 layout_mode = 0
@@ -51,3 +52,14 @@ offset_bottom = 628.0
 theme = ExtResource("4_yp6pw")
 text = "click to continue"
 scroll_active = false
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2068221091]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 9.0
+offset_right = 1925.0
+offset_bottom = 1089.0
+scale = Vector2(0.6, 0.6)
+stream = ExtResource("5_bmyup")
+buffering_msec = 1000

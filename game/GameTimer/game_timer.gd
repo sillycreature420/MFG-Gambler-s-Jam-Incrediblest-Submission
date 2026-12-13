@@ -37,6 +37,10 @@ func start_timer() -> void:
 
 func timer_second_passed() -> void:
 	remaining_time -= 1
+	
+	if remaining_time < 10:
+		TimerEventBus.less_than_10_seconds.emit()
+	
 	if remaining_time < 0:
 		timer_text.text = "0"
 		TimerEventBus.player_died.emit()

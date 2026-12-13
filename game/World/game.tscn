@@ -342,8 +342,8 @@ position = Vector2(718, -20)
 position = Vector2(1432, 511)
 launch_velocity = Vector2(0, -625)
 launch_angular_velocity = 10.0
-lifetime = 2.0
-spawntime = 1.5
+lifetime = 4.0
+spawntime = 2.5
 spawn_points = Array[Vector2]([Vector2(0, 0), Vector2(-100, 0), Vector2(100, 0)])
 clown_instance = ExtResource("18_ava11")
 
