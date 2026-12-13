@@ -18,8 +18,10 @@ func _ready() -> void:
 
 
 func progress_scene():
-	talkative_text_box.stop_sentence()
-	await get_tree().create_timer(0.2).timeout
+	if talkative_text_box.writing:
+		talkative_text_box.stop_sentence()
+		await talkative_text_box.sentence_cancelled
+	print("after cancel")
 	print("Stage:" + str(stage_counter))
 	
 	match stage_counter:

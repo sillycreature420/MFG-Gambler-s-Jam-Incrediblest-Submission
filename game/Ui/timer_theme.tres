@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://b4v32kj718dpj"]
+
+[ext_resource type="FontFile" uid="uid://bfq4ioysfvgna" path="res://assets/fonts/United Kingdom/United Kingdom DEMO.otf" id="1_r53s5"]
+
+[resource]
+RichTextLabel/colors/default_color = Color(0.86862934, 0.8603577, 0.8374223, 1)
+RichTextLabel/colors/font_outline_color = Color(0.15294118, 0.69803923, 0.09019608, 1)
+RichTextLabel/constants/outline_size = 3
+RichTextLabel/font_sizes/normal_font_size = 16
+RichTextLabel/fonts/normal_font = ExtResource("1_r53s5")

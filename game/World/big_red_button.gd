@@ -34,4 +34,9 @@ func _push(body : Node2D):
 		print("pushing")
 		print(body.previous_velocity)
 		rigid_body_2d.apply_impulse(body.previous_velocity)
+		
+		await get_tree().create_timer(1.0).timeout
+		if !TimerEventBus.player_has_won:
+			TimerEventBus.player_won.emit()
+		
 	

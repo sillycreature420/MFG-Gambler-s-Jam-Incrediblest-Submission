@@ -37,6 +37,7 @@ func _ready() -> void:
 	TimerEventBus.game_restarted.connect(_on_restart)
 	ItemsObtained.player_character = self
 	TimerEventBus.start_game.connect(start_game)
+	TimerEventBus.player_won.connect(_on_timer_end)
 
 func start_game():
 	gravity_enabled = true

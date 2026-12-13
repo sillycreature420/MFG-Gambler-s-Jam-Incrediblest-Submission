@@ -15,3 +15,4 @@ signal item_obtained
 signal player_died
 
 signal player_won
+var player_has_won : bool = false

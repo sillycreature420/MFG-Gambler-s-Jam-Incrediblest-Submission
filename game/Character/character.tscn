@@ -63,7 +63,7 @@ offset = Vector2(-8.395548e-06, 193.988)
 position = Vector2(7.601204, 189.16696)
 scale = Vector2(1.0000002, 1.0000001)
 sprite_frames = SubResource("SpriteFrames_ha8yi")
-frame_progress = 0.19813474
+frame_progress = 0.88707596
 offset = Vector2(-5.004135e-13, -6.1035156e-05)
 
 [node name="PcBody" type="Sprite2D" parent="CharacterSprite" unique_id=550382789]
@@ -133,10 +133,10 @@ target_position = Vector2(-40, 0)
 
 [node name="DrillSprite" type="Sprite2D" parent="DrillItem" unique_id=299599105]
 visible = false
-position = Vector2(-1.1920929e-07, 0)
-scale = Vector2(0.03, 0.03)
+position = Vector2(0.9999981, 0.99999994)
+scale = Vector2(0.06, 0.06)
 texture = ExtResource("4_fph6d")
-offset = Vector2(633.3333, 0)
+offset = Vector2(333.33337, -16.666666)
 
 [node name="AudioContainer" type="Node2D" parent="." unique_id=19074076]
 script = ExtResource("4_2varf")

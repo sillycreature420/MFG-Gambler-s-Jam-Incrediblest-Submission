@@ -91,6 +91,12 @@ scroll_active = false
 [node name="House" parent="MapVisuals" unique_id=1581975807 instance=ExtResource("4_4q87a")]
 position = Vector2(48, -225)
 
+[node name="Cardboard backdrop" type="TextureRect" parent="MapVisuals" unique_id=424670756]
+offset_left = -4226.0
+offset_top = -5721.0
+offset_right = 24066.0
+offset_bottom = 3864.0
+
 [node name="MapInteractables" type="Node2D" parent="." unique_id=362470427]
 script = ExtResource("1_awbs8")
 
