@@ -1,10 +1,17 @@
 [gd_scene format=3 uid="uid://cg8ayaiv8bxdk"]
 
-[ext_resource type="Texture2D" uid="uid://bgbxvv0xbtq0r" path="res://assets/art/general military man/generalMilitantMan_v1.png" id="1_3rudu"]
 [ext_resource type="Script" uid="uid://y0b00ik0bd71" path="res://game/Ui/scripted_tutorial_cutscene_video_player.gd" id="1_54284"]
-[ext_resource type="PackedScene" uid="uid://xi85r1o40b34" path="res://game/Ui/talkative_text_box.tscn" id="2_5q0o4"]
+[ext_resource type="Theme" uid="uid://dd4odraniu27m" path="res://game/Ui/credit theme.tres" id="2_yp6pw"]
+[ext_resource type="Texture2D" uid="uid://jvn0wcw3s5f5" path="res://assets/art/backgrounds/CardBoard_Texture/CardBoard_2.png" id="3_3rudu"]
 [ext_resource type="Theme" uid="uid://b4v32kj718dpj" path="res://game/Ui/timer_theme.tres" id="4_yp6pw"]
-[ext_resource type="VideoStream" uid="uid://cgajnilfj84mt" path="res://assets/art/cutScene/cutScene_final.ogv" id="5_bmyup"]
+[ext_resource type="VideoStream" uid="uid://0xktwf7lkhbf" path="res://assets/art/cutScene/cutScene Lower.ogv" id="5_54284"]
+[ext_resource type="Texture2D" uid="uid://bf8arexylaf71" path="res://assets/art/general military man/generalMilitantMan_phone.png" id="6_o1jln"]
+[ext_resource type="Script" uid="uid://b8iuphb3p5ras" path="res://game/Ui/phone_wiggle.gd" id="7_7o5xx"]
+
+[sub_resource type="Curve" id="Curve_d8651"]
+_limits = [100.0, 160.0, 0.0, 1.0]
+_data = [Vector2(0, 130.78261), 0.0, 0.0, 0, 0, Vector2(0.15282393, 160), 0.0, 0.0, 0, 0, Vector2(0.25581396, 130.26086), 0.0, 0.0, 0, 0, Vector2(0.38870433, 100), 0.0, 0.0, 0, 0, Vector2(0.4883721, 130.78261), 0.0, 0.0, 0, 0, Vector2(1, 130.78261), 0.0, 0.0, 0, 0]
+point_count = 6
 
 [node name="ScriptedTutorialCutscene" type="Control" unique_id=190425714]
 layout_mode = 3
@@ -15,51 +22,59 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_54284")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1203228669]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=664723665]
 layout_mode = 0
-offset_left = -27.0
-offset_top = -18.0
-offset_right = 1156.0
-offset_bottom = 657.0
-color = Color(0.13682577, 0.13682574, 0.13682571, 1)
+offset_right = 3000.0
+offset_bottom = 3000.0
+texture = ExtResource("3_3rudu")
 
-[node name="MilitaryMan" type="Sprite2D" parent="." unique_id=985684930]
-position = Vector2(326, 294)
-scale = Vector2(0.69, 0.69)
-texture = ExtResource("1_3rudu")
-
-[node name="TalkativeTextBox" parent="." unique_id=1083763690 instance=ExtResource("2_5q0o4")]
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1509031740]
 layout_mode = 0
-offset_left = 742.0
-offset_top = 135.0
-offset_right = 1042.0
-offset_bottom = 231.0
-text = "aaaaaaa"
-scroll_active = false
+offset_left = 396.0
+offset_top = 274.0
+offset_right = 876.0
+offset_bottom = 343.0
+theme = ExtResource("2_yp6pw")
+text = "ring ring                         ring ring"
 
-[node name="Button" type="Button" parent="." unique_id=527145043]
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=843640306]
 layout_mode = 0
-offset_right = 1151.0
-offset_bottom = 650.0
-flat = true
+offset_left = 460.0
+offset_top = 508.0
+offset_right = 622.0
+offset_bottom = 565.0
+theme = ExtResource("2_yp6pw")
+text = "click to"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=549935813]
+[node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=1084625127]
 layout_mode = 0
-offset_left = 496.0
-offset_top = 588.0
-offset_right = 606.0
-offset_bottom = 628.0
+offset_left = 547.0
+offset_top = 530.0
+offset_right = 632.0
+offset_bottom = 570.0
 theme = ExtResource("4_yp6pw")
-text = "click to continue"
-scroll_active = false
+text = "pick up"
+
+[node name="GeneralMilitantManPhone" type="Sprite2D" parent="." unique_id=382581976]
+position = Vector2(591.1483, 404.9501)
+rotation = 2.8291788
+texture = ExtResource("6_o1jln")
+offset = Vector2(218.18034, 195.91577)
+script = ExtResource("7_7o5xx")
+wiggle_curve = SubResource("Curve_d8651")
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2068221091]
-visible = false
 layout_mode = 0
-offset_left = 5.0
-offset_top = 9.0
-offset_right = 1925.0
-offset_bottom = 1089.0
-scale = Vector2(0.6, 0.6)
-stream = ExtResource("5_bmyup")
+offset_left = 239.0
+offset_top = 80.0
+offset_right = 959.0
+offset_bottom = 560.0
+stream = ExtResource("5_54284")
+speed_scale = 0.8
 buffering_msec = 1000
+
+[node name="Button" type="Button" parent="." unique_id=329778426]
+layout_mode = 0
+offset_right = 1150.0
+offset_bottom = 649.0
+flat = true

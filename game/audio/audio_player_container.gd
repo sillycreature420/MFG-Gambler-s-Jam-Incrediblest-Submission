@@ -32,6 +32,7 @@ func _ready() -> void:
 	
 	PlayerEvents.jumped.connect(_play_sound.bind(jump_sound))
 	EffectSpawner.audio_player = self
+	TimerEventBus.start_game.connect(_play_music.bind(HOUSE_THEME_COMPRESSED))
 	TimerEventBus.game_restarted.connect(_play_music.bind(HOUSE_THEME_COMPRESSED))
 	walking_timer.wait_time = 0.5 #seconds
 	running_timer.wait_time = 0.25 #seconds
@@ -40,7 +41,7 @@ func _ready() -> void:
 	walking_timer.start()
 	running_timer.start()
 	
-	_play_music(HOUSE_THEME_COMPRESSED)
+	#_play_music(HOUSE_THEME_COMPRESSED)
 	
 	##When the timer times out, it will play a random sound from the walking list
 	walking_timer.timeout.connect(func(): 

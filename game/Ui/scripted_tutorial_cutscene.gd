@@ -14,6 +14,7 @@ var stage_counter : int = 0
 
 func _ready() -> void:
 	button.pressed.connect(progress_scene)
+	talkative_text_box._start_sentence("*grumble grumble* General Military Man here")
 	pass # Replace with function body.
 
 
@@ -31,14 +32,15 @@ func progress_scene():
 	stage_counter += 1
 
 func stage_0():
-	talkative_text_box._start_sentence("we need you")
+	talkative_text_box._start_sentence("We need you to stop the apocolypse")
 	military_man.texture = GENERAL_MILITANT_MAN_V_3
 	pass
 
 func stage_1():
-	talkative_text_box._start_sentence("to press a button, my hands too small")
+	talkative_text_box._start_sentence("... WHY?")
 	military_man.texture = GENERAL_MILITANT_MAN_V_2
 
 func stage_2():
+	talkative_text_box._start_sentence("... WHY?")
 	TimerEventBus.start_game.emit()
 	queue_free()

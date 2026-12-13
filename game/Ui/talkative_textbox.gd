@@ -5,8 +5,6 @@ signal finished_sentence
 signal sentence_cancelled
 var cancel_sentence : bool = false
 var writing : bool = false
-func _ready() -> void:
-	_start_sentence("hello there")
 
 func _start_sentence(text_to_write : String, text_speed : float = 0.05, voice : AudioStreamWAV = null):
 	
