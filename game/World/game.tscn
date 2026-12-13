@@ -19,6 +19,7 @@
 [ext_resource type="Theme" uid="uid://dd4odraniu27m" path="res://game/Ui/credit theme.tres" id="6_l8hsw"]
 [ext_resource type="Script" uid="uid://xdvqiy31y0sn" path="res://game/GameTimer/restart_button.gd" id="7_j3ow7"]
 [ext_resource type="TileSet" uid="uid://cg2egluenjd8m" path="res://game/World/world_tileset.tres" id="8_4q87a"]
+[ext_resource type="Texture2D" uid="uid://bfe5sx4wpyx4o" path="res://assets/art/cardBoard_Arrow.png" id="8_6sxge"]
 [ext_resource type="PackedScene" uid="uid://dbq5xsxddo41i" path="res://game/World/Hazard/clown_spawner.tscn" id="8_10rd0"]
 [ext_resource type="Script" uid="uid://dsi08u3yxhyw6" path="res://game/World/Cosmetic/mood_setter.gd" id="8_gcpm3"]
 [ext_resource type="Script" uid="uid://bjwpqx3hosjcn" path="res://game/World/Cosmetic/big_hand_trigger.gd" id="9_4fkes"]
@@ -140,6 +141,48 @@ theme = ExtResource("6_l8hsw")
 theme_override_colors/default_color = Color(1, 0.41960785, 0.3254902, 1)
 text = "hold right click near wall"
 scroll_active = false
+
+[node name="CardBoardArrow" type="Sprite2D" parent="MapVisuals" unique_id=1553917157]
+position = Vector2(3021.0002, -291)
+rotation = -1.5602137
+scale = Vector2(0.40234375, 0.40234375)
+texture = ExtResource("8_6sxge")
+
+[node name="CardBoardArrow2" type="Sprite2D" parent="MapVisuals" unique_id=990894618]
+position = Vector2(6268, -496)
+rotation = 1.292929
+scale = Vector2(0.2919922, 0.2919922)
+texture = ExtResource("8_6sxge")
+
+[node name="CardBoardArrow3" type="Sprite2D" parent="MapVisuals" unique_id=1358763610]
+position = Vector2(6561, -251)
+rotation = -0.87869996
+scale = Vector2(0.2919922, 0.2919922)
+texture = ExtResource("8_6sxge")
+
+[node name="CardBoardArrow4" type="Sprite2D" parent="MapVisuals" unique_id=1065857754]
+position = Vector2(9634, -590.00024)
+rotation = -1.3264279
+scale = Vector2(0.2919922, 0.2919922)
+texture = ExtResource("8_6sxge")
+
+[node name="CardBoardArrow5" type="Sprite2D" parent="MapVisuals" unique_id=874681076]
+position = Vector2(15544.001, -208.0001)
+rotation = 0.015335798
+scale = Vector2(0.2919922, 0.2919922)
+texture = ExtResource("8_6sxge")
+
+[node name="CardBoardArrow6" type="Sprite2D" parent="MapVisuals" unique_id=785677219]
+position = Vector2(15543.999, -405.00006)
+rotation = 0.015335798
+scale = Vector2(0.2919922, 0.2919922)
+texture = ExtResource("8_6sxge")
+
+[node name="CardBoardArrow7" type="Sprite2D" parent="MapVisuals" unique_id=1395429257]
+position = Vector2(15536.001, -606)
+rotation = 0.015335798
+scale = Vector2(0.2919922, 0.2919922)
+texture = ExtResource("8_6sxge")
 
 [node name="House" parent="MapVisuals" unique_id=1581975807 instance=ExtResource("4_4q87a")]
 position = Vector2(48, -225)

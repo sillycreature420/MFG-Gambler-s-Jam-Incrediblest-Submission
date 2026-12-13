@@ -15,6 +15,7 @@ func _ready() -> void:
 	TimerEventBus.player_died.connect(on_game_restart)
 	TimerEventBus.player_won.connect(on_game_restart)
 	timer_text.add_theme_font_size_override("normal_font_size", 10)
+	TimerEventBus.timer = self
 
 func on_game_restart():
 	timer.stop()

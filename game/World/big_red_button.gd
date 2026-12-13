@@ -35,7 +35,7 @@ func _push(body : Node2D):
 		print(body.previous_velocity)
 		rigid_body_2d.apply_impulse(ItemsObtained.player_character.previous_velocity)
 		rigid_body_2d.angular_velocity = 15
-		await get_tree().create_timer(1.0).timeout
+		await get_tree().create_timer(0.2).timeout
 		if !TimerEventBus.player_has_won:
 			TimerEventBus.player_won.emit()
 			print("fail safe")

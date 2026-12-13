@@ -16,3 +16,4 @@ signal player_died
 
 signal player_won
 var player_has_won : bool = false
+var timer : GameTimer

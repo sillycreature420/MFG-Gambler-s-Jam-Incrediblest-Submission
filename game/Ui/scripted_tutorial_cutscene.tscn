@@ -16,8 +16,10 @@ script = ExtResource("1_yp6pw")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1203228669]
 layout_mode = 0
-offset_right = 1150.0
-offset_bottom = 649.0
+offset_left = -27.0
+offset_top = -18.0
+offset_right = 1156.0
+offset_bottom = 657.0
 color = Color(0.13682577, 0.13682574, 0.13682571, 1)
 
 [node name="MilitaryMan" type="Sprite2D" parent="." unique_id=985684930]
