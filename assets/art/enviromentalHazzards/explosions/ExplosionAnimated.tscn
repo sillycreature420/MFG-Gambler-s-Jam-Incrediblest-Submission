@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://cg60xfxt7dn51" path="res://assets/art/enviromentalHazzards/explosions/AnimatedEffect.gd" id="5_mq5p0"]
 [ext_resource type="AudioStream" uid="uid://xt2wl6j6rmkg" path="res://assets/music/Explosions/Player_Explosion_v02 sfx.wav" id="6_282rl"]
 [ext_resource type="AudioStream" uid="uid://qxqv8r4uxo5u" path="res://assets/music/Explosions/Player_Explosion_v01sfx.wav" id="6_w02x1"]
+[ext_resource type="AudioStream" uid="uid://bjmkbnqlkbqa8" path="res://assets/music/Explosions/Player_Explosion_v03 sfx.wav" id="8_mq5p0"]
+[ext_resource type="AudioStream" uid="uid://buih5kmew7myb" path="res://assets/music/Explosions/Player_Explosion_v04 sfx.wav" id="9_mg4vs"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ha8yi"]
 animations = [{
@@ -35,4 +37,4 @@ sprite_frames = SubResource("SpriteFrames_ha8yi")
 frame = 3
 frame_progress = 1.0
 script = ExtResource("5_mq5p0")
-sound_effects = Array[AudioStreamWAV]([ExtResource("6_w02x1"), ExtResource("6_282rl")])
+sound_effects = Array[AudioStreamWAV]([ExtResource("6_w02x1"), ExtResource("6_282rl"), ExtResource("8_mq5p0"), ExtResource("9_mg4vs")])

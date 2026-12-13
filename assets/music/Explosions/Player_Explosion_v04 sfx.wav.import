@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://buih5kmew7myb"
+path="res://.godot/imported/Player_Explosion_v04 sfx.wav-db3d5926f40f98738391f9b5ca69fe76.sample"
+
+[deps]
+
+source_file="res://assets/music/Explosions/Player_Explosion_v04 sfx.wav"
+dest_files=["res://.godot/imported/Player_Explosion_v04 sfx.wav-db3d5926f40f98738391f9b5ca69fe76.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
