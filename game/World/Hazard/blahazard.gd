@@ -1,5 +1,5 @@
-extends RigidBody2D
-
+extends Hazard
+class_name Blahazard
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 # Called when the node enters the scene tree for the first time.
@@ -11,7 +11,7 @@ func _ready() -> void:
 
 func kill_player(body : Node2D):
 	
-	print("body")
+	#print("body")
 	
 	if body is PlayerCharacter:
 		TimerEventBus.player_died.emit()

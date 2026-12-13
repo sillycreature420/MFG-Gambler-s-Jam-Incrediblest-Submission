@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 	#rigid_body_2d.linear_velocity.y = 0
 	
 	if rigid_body_2d.global_position.x >= max_push + starting_position.x and !pressed:
-		rigid_body_2d.freeze = true
+		#rigid_body_2d.freeze = true
 		pressed = true
 		print("Wow it is like totally pressed")
 	pass

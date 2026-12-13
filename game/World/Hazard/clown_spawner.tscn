@@ -7,4 +7,3 @@ script = ExtResource("1_el8xk")
 spawn_points = Array[Vector2]([Vector2(0, 0)])
 
 [node name="ClownTimer" type="Timer" parent="." unique_id=912691388]
-autostart = true

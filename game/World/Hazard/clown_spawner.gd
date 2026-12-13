@@ -4,19 +4,26 @@ extends Node2D
 @export var launch_angular_velocity : float = 0
 @export var lifetime : float = 1
 @export var spawntime : float = 1
+@export var spawn_angle : float = 0
 @export var spawn_points : Array[Vector2]
+@export var spawn_timing_offset : float = 0
 var point_counter : int = 0
-var clown_instance : PackedScene = preload("uid://du501jt7sh6dy")
+@export var clown_instance : PackedScene
 @onready var clown_timer: Timer = $ClownTimer
+
+
 
 func _ready() -> void:
 	clown_timer.timeout.connect(_spawn_clown)
 	TimerEventBus.game_restarted.connect(restart)
 	clown_timer.wait_time = spawntime
+	restart()
+	
 
 func restart():
 	
 	point_counter = 0
+	await get_tree().create_timer(spawn_timing_offset).timeout
 	clown_timer.start()
 	
 	pass
@@ -33,12 +40,12 @@ func get_next_point() -> Vector2:
 
 func _spawn_clown():
 	#print("spawning clown")
-	var new_clown : ClownHazard = clown_instance.instantiate()
+	var new_clown : Hazard = clown_instance.instantiate()
 	#print(new_clown)
 	new_clown.linear_velocity = launch_velocity
 	new_clown.angular_velocity = launch_angular_velocity
 	new_clown.lifetime = lifetime
-	
+	new_clown.rotation_degrees = spawn_angle
 	new_clown.position = get_next_point()
 	#print(new_clown.position)
 	add_child(new_clown)

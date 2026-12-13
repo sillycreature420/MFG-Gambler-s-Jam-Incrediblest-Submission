@@ -1,8 +1,9 @@
 extends Node
 class_name AudioPlayer
 
+@onready var music_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
 var jump_sound : AudioStreamWAV = preload("uid://bh1u8k5664nnx")
-#var walk_sound : AudioStreamWAV = preload("uid://brwi6vt8kewnn")
+
 
 var walking_sounds : Array[AudioStreamWAV] = [
 	preload("uid://brwi6vt8kewnn"),
@@ -43,6 +44,27 @@ func _ready() -> void:
 	running_timer.timeout.connect(func():
 		if PlayerEvents.running: _play_sound(running_sounds.pick_random(), 1, -10))
 
+
+func _play_music(sound : AudioStreamWAV):
+	
+	if !music_player.playing:
+		music_player.stream = sound
+		music_player.play()
+	else:
+		
+		
+		var new_tween : Tween = music_player.create_tween()
+		new_tween.tween_property(music_player, "volume_db", -20, 1)
+		await get_tree().create_timer(1).timeout
+		music_player.stop()
+		music_player.stream = sound
+		music_player.play()
+		new_tween.tween_property(music_player, "volume_db", 0, 1)
+		
+		
+	pass
+	
+	
 
 func _play_sound(sound : AudioStreamWAV, speed : float = 1, volume : float = 0):
 	

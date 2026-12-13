@@ -13,9 +13,12 @@ func _ready() -> void:
 	TimerEventBus.restart_game_timer.connect(restart)
 	TimerEventBus.item_obtained.connect(increase_max_time)
 	TimerEventBus.player_died.connect(on_game_restart)
+	timer_text.add_theme_font_size_override("normal_font_size", 10)
 
 func on_game_restart():
 	timer.stop()
+	timer_text.add_theme_font_size_override("normal_font_size", 10) 
+	timer_text.text = ""
 	pass
 
 func increase_max_time(time_increase : float = 10):
@@ -23,7 +26,8 @@ func increase_max_time(time_increase : float = 10):
 
 func restart() -> void:
 	remaining_time = max_time
-	timer_text.text = str(max_time)
+	timer_text.text = str(int(max_time))
+	timer_text.add_theme_font_size_override("normal_font_size", 10) 
 	start_timer()
 
 func start_timer() -> void:
@@ -32,8 +36,15 @@ func start_timer() -> void:
 func timer_second_passed() -> void:
 	remaining_time -= 1
 	if remaining_time < 0:
-		timer_text.text = "Times Up!"
-		TimerEventBus.timer_ended.emit()
+		timer_text.text = "0"
+		TimerEventBus.player_died.emit()
 		timer.stop()
 		return
-	timer_text.text = str(remaining_time)
+	print(   int( (max_time / remaining_time) * 10) )
+	
+	if !sign(int( (max_time / remaining_time) * 10)):
+		timer_text.text = ""
+		return
+	
+	timer_text.add_theme_font_size_override("normal_font_size", int((max_time / remaining_time) * 10 )+ 10) 
+	timer_text.text = str(int(remaining_time))

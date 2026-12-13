@@ -7,7 +7,7 @@ var world_map_tiles : ModulatableTileMapLayer
 var audio_player : AudioPlayer
 func _spawn_effect(effect : PackedScene, global_pos : Vector2, rotation_deg : float = 0, scale : Vector2 = Vector2(1,1) , parent  : Node2D = map_visuals_container):
 	
-	print("spawning new effect")
+	#print("spawning new effect")
 	
 	var new_effect : AnimatedEffect = effect.instantiate()
 	

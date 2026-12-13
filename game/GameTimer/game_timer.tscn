@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://ghltksfprgr"]
 
 [ext_resource type="Script" uid="uid://brrdkq68jkg8b" path="res://game/GameTimer/game_timer.gd" id="1_1u2f6"]
+[ext_resource type="FontFile" uid="uid://bfq4ioysfvgna" path="res://assets/fonts/United Kingdom/United Kingdom DEMO.otf" id="2_iads8"]
+
+[sub_resource type="Theme" id="Theme_1u2f6"]
+RichTextLabel/colors/default_color = Color(0.86862934, 0.8603577, 0.8374223, 1)
+RichTextLabel/colors/font_outline_color = Color(0.15294118, 0.69803923, 0.09019608, 1)
+RichTextLabel/constants/outline_size = 3
+RichTextLabel/font_sizes/normal_font_size = 16
+RichTextLabel/fonts/normal_font = ExtResource("2_iads8")
 
 [node name="GameTimer" type="Control" unique_id=1399136804]
 layout_mode = 3
@@ -12,12 +20,14 @@ grow_vertical = 2
 script = ExtResource("1_1u2f6")
 
 [node name="TimerText" type="RichTextLabel" parent="." unique_id=1313004471]
+custom_minimum_size = Vector2(300, 100)
 layout_mode = 0
-offset_left = -64.0
-offset_top = -11.0
-offset_right = 135.0
-offset_bottom = 14.0
-text = "What a wonderful day"
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = 250.0
+pivot_offset = Vector2(300, 250)
+theme = SubResource("Theme_1u2f6")
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
