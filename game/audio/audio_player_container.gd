@@ -25,6 +25,7 @@ var running_sounds : Array[AudioStreamWAV] = [
 	preload("uid://u5f7fsf4mobm"),
 ]
 const HOUSE_THEME_COMPRESSED = preload("uid://dmt1y16v3wf5j")
+const GAMBLERS_JAM_MAIN_THEME_V_03__COMPRESSED_ = preload("uid://m2md32utd268")
 
 var walking_timer : Timer = Timer.new()
 var running_timer : Timer = Timer.new()
@@ -53,7 +54,7 @@ func _ready() -> void:
 	
 
 
-func _play_music(sound : AudioStreamMP3, fade_time : float = 0.1):
+func _play_music(sound : AudioStream, fade_time : float = 0.1):
 	
 	if !music_player.playing:
 		music_player.stream = sound

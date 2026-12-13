@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://m2md32utd268"
+path="res://.godot/imported/Gamblers_Jam_Main_theme_v03 (compressed).mp3-2d6f5b8ebf625988a4cbe77522294825.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Gamblers_Jam_Main_theme_v03 (compressed).mp3"
+dest_files=["res://.godot/imported/Gamblers_Jam_Main_theme_v03 (compressed).mp3-2d6f5b8ebf625988a4cbe77522294825.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -12,3 +12,4 @@ func _start_timer(body):
 		set_deferred("monitoring", false)
 		EffectSpawner._spawn_effect(EffectSpawner.explosion_effect, global_position + Vector2(0, -100), 0, Vector2(2,2))
 		EffectSpawner.world_map_tiles._set_zone(1)
+		EffectSpawner.audio_player._play_music(EffectSpawner.audio_player.GAMBLERS_JAM_MAIN_THEME_V_03__COMPRESSED_, 0)
